@@ -13,7 +13,7 @@ export default function Frame({ product, lang, t }) {
         onClick={() => setOpen(true)}
         aria-label={`${t.enlarge} : ${product.name[lang]}`}
       >
-        <img src={`${import.meta.env.BASE_URL}${product.image}`} alt="" loading="lazy" />
+        <img src={`${import.meta.env.BASE_URL}${product.image}?v=${__BUILD_ID__}`} alt="" loading="lazy" />
         <span className="zoom-badge" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             <circle cx="11" cy="11" r="7" />

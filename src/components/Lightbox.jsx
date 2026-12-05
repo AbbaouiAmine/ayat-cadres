@@ -12,8 +12,8 @@ export default function Lightbox({ product, lang, t, onClose }) {
   const [lens, setLens] = useState(null); // {x, y, w}: pointer position and stage width, in px
   const closeRef = useRef(null);
   const base = import.meta.env.BASE_URL;
-  const [src, setSrc] = useState(`${base}${product.image.replace('ayat/', 'ayat/large/')}`);
-  const fallback = () => setSrc(`${base}${product.image}`);
+  const [src, setSrc] = useState(`${base}${product.image.replace('ayat/', 'ayat/large/')}?v=${__BUILD_ID__}`);
+  const fallback = () => setSrc(`${base}${product.image}?v=${__BUILD_ID__}`);
 
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose();

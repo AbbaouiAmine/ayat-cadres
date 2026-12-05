@@ -4,6 +4,28 @@
 
 export const PRODUCTS = [
   {
+    id: 'al-fatiha',
+    image: 'ayat/fatiha.jpg',
+    orientation: 'portrait',
+    name: {
+      ar: 'سورة الفاتحة',
+      fr: 'Sourate al-Fatiha',
+      en: 'Surah Al-Fatiha',
+    },
+    price: null,
+  },
+  {
+    id: 'ayat-al-kursi',
+    image: 'ayat/kursi255.jpg',
+    orientation: 'landscape',
+    name: {
+      ar: 'آية الكرسي · البقرة ٢٥٥',
+      fr: 'Ayat al-Kursi, al-Baqara 255',
+      en: 'Ayat al-Kursi, Al-Baqara 255',
+    },
+    price: null,
+  },
+  {
     id: 'fussilat-53',
     image: 'ayat/fussilat53.jpg',
     orientation: 'landscape',
@@ -33,6 +55,28 @@ export const PRODUCTS = [
       ar: 'سورة الكهف · ١١٠',
       fr: 'Sourate al-Kahf, verset 110',
       en: 'Surah Al-Kahf, verse 110',
+    },
+    price: null,
+  },
+  {
+    id: 'al-baqara-285-286',
+    image: 'ayat/baqara285.jpg',
+    orientation: 'portrait',
+    name: {
+      ar: 'سورة البقرة · ٢٨٥ - ٢٨٦',
+      fr: 'Sourate al-Baqara, versets 285-286',
+      en: 'Surah Al-Baqara, verses 285-286',
+    },
+    price: null,
+  },
+  {
+    id: 'al-baqara-201',
+    image: 'ayat/baqara201.jpg',
+    orientation: 'landscape',
+    name: {
+      ar: 'سورة البقرة · ٢٠١',
+      fr: 'Sourate al-Baqara, verset 201',
+      en: 'Surah Al-Baqara, verse 201',
     },
     price: null,
   },

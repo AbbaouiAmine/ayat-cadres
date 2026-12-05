@@ -109,3 +109,10 @@ button.frame:hover .zoom-badge { opacity: 1; }
 .lb-close { position: absolute; top: 10px; inset-inline-end: 12px; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .5); background: none; color: #fff; font: 400 28px/1 Inter, sans-serif; cursor: pointer; }
 .lb-close:hover { background: rgba(255, 255, 255, .12); }
 .lb-close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* Real moulding: 1.5 cm around an A4 print (29.7 x 21 cm), so the black border is
+   1.5 / (29.7 + 3) of the frame width in landscape and 1.5 / (21 + 3) in portrait. */
+.frame, .lb-frame { container-type: inline-size; padding: 0; --b: 4.6cqw; }
+.frame.portrait, .lb-frame.portrait { --b: 6.25cqw; }
+.frame img { width: calc(100% - 2 * var(--b)); margin: var(--b); }
+.lb-view { margin: var(--b); }

@@ -1,6 +1,6 @@
 # Ayat · Hadiths · Cadres
 
-Site vitrine pour vendre des cadres A4 d'ayats calligraphiées, livrés au Maroc. Pas de panier : le bouton « Commander » ouvre un formulaire (prénom, nom, téléphone marocain, adresse complète avec la ville). À la validation, WhatsApp s'ouvre sur le numéro de la boutique avec la commande déjà rédigée, dans la langue du visiteur ; le client n'a plus qu'à appuyer sur Envoyer.
+Site vitrine pour vendre des cadres A4 d'ayats calligraphiées, livrés au Maroc. Pas de panier : le bouton « Commander » ouvre un formulaire (nom complet, téléphone marocain, adresse complète avec la ville). À la validation, WhatsApp s'ouvre sur le numéro de la boutique avec la commande déjà rédigée, dans la langue du visiteur ; le client n'a plus qu'à appuyer sur Envoyer.
 
 - React 18 + Vite
 - Trois langues : arabe (par défaut, de droite à gauche), français, anglais

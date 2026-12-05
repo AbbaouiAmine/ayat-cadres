@@ -26,7 +26,7 @@ function loadContact() {
  * order: { product } for a frame of the collection, or { custom: true } for another ayah.
  */
 export default function OrderForm({ order, t, lang, onClose }) {
-  const [values, setValues] = useState(() => ({ firstName: '', lastName: '', phone: '', address: '', ayah: '', ...loadContact() }));
+  const [values, setValues] = useState(() => ({ fullName: '', phone: '', address: '', ayah: '', ...loadContact() }));
   const [errors, setErrors] = useState({});
   const [sentLink, setSentLink] = useState(null);
   const firstRef = useRef(null);
@@ -55,7 +55,7 @@ export default function OrderForm({ order, t, lang, onClose }) {
 
   const submit = (e) => {
     e.preventDefault();
-    const required = ['firstName', 'lastName', 'phone', 'address', ...(custom ? ['ayah'] : [])];
+    const required = ['fullName', 'phone', 'address', ...(custom ? ['ayah'] : [])];
     const er = {};
     required.forEach((k) => {
       if (!values[k].trim()) er[k] = t.fRequired;
@@ -67,9 +67,9 @@ export default function OrderForm({ order, t, lang, onClose }) {
       document.getElementById(`f-${Object.keys(er)[0]}`)?.focus();
       return;
     }
-    const { firstName, lastName, address } = values;
+    const { fullName, address } = values;
     try {
-      localStorage.setItem(SAVED, JSON.stringify({ firstName, lastName, phone: values.phone, address }));
+      localStorage.setItem(SAVED, JSON.stringify({ fullName, phone: values.phone, address }));
     } catch (err) {
       // storage unavailable: nothing to remember
     }
@@ -77,8 +77,7 @@ export default function OrderForm({ order, t, lang, onClose }) {
       t.msgNewOrder,
       `• ${t.fItem}: ${item}`,
       ...(custom ? [`• ${t.fAyah}: ${values.ayah.trim()}`] : []),
-      `• ${t.fFirstName}: ${firstName.trim()}`,
-      `• ${t.fLastName}: ${lastName.trim()}`,
+      `• ${t.fFullName}: ${fullName.trim()}`,
       `• ${t.fPhone}: ${pretty(phone)}`,
       `• ${t.fAddress}: ${address.trim()}`,
     ];
@@ -121,10 +120,7 @@ export default function OrderForm({ order, t, lang, onClose }) {
         ) : (
           <form onSubmit={submit} noValidate>
             {custom && field('ayah', t.fAyah, { rows: 2, placeholder: t.fAyahHint, ref: firstRef })}
-            <div className="row">
-              {field('firstName', t.fFirstName, { autoComplete: 'given-name', ref: custom ? undefined : firstRef })}
-              {field('lastName', t.fLastName, { autoComplete: 'family-name' })}
-            </div>
+            {field('fullName', t.fFullName, { autoComplete: 'name', ref: custom ? undefined : firstRef })}
             {field('phone', t.fPhone, { type: 'tel', inputMode: 'tel', autoComplete: 'tel', dir: 'ltr', placeholder: '06 12 34 56 78' })}
             {field('address', t.fAddress, { rows: 3, autoComplete: 'street-address', placeholder: t.fAddressHint })}
             <p className="note">{t.fMorocco}</p>

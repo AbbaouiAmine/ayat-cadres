@@ -37,7 +37,10 @@ header { border-bottom: 1px solid var(--line); position: sticky; top: 0; backgro
 @media (max-width: 620px) {
   .wa.top span { display: none; }
   .wa.top { padding: 10px 12px; }
-  .brand { font-size: 17px; }
+  .brand { font-size: 15px; white-space: normal; line-height: 1.2; gap: 8px; flex: 1 1 0; }
+  .brand i { width: 20px; height: 26px; flex: none; }
+  .bar { gap: 10px; }
+  .lang button { padding: 6px 9px; }
 }
 
 /* Hero */

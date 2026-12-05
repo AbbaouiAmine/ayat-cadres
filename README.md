@@ -1,4 +1,4 @@
-# Ayat · Cadres
+# Ayat · Hadiths · Cadres
 
 Site vitrine pour vendre des cadres A4 d'ayats calligraphiées. Pas de panier : chaque bouton ouvre WhatsApp avec un message déjà rempli (produit et format), dans la langue du visiteur.
 

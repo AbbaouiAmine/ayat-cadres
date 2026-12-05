@@ -48,8 +48,13 @@ export default function App() {
       </main>
       <footer>
         <div className="wrap">
-          <span>{t.brand}</span>
+          <span>
+            © {new Date().getFullYear()} {t.brand} · {t.rights}
+          </span>
           <span>{t.footer}</span>
+          <span className="version">
+            {t.version} <bdi dir="ltr">{__APP_VERSION__}</bdi>
+          </span>
         </div>
       </footer>
     </>

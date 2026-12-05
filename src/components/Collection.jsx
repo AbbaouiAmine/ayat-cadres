@@ -1,8 +1,8 @@
 import { PRODUCTS } from '../products.js';
 import Frame from './Frame.jsx';
-import WhatsAppButton from './WhatsAppButton.jsx';
+import OrderButton from './OrderButton.jsx';
 
-function ProductCard({ product, t, lang }) {
+function ProductCard({ product, t, lang, onOrder }) {
   const format = t[product.orientation];
   const meta = lang === 'ar' ? format : `${product.name[lang]} · ${format}`;
   const price = product.price ? product.price[lang] : t.priceToSet;
@@ -15,16 +15,13 @@ function ProductCard({ product, t, lang }) {
         <h3 className="ayah-name">{product.name.ar}</h3>
         <div className="meta">{meta}</div>
         <div className="meta">{price}</div>
-        <WhatsAppButton
-          message={`${t.msgOrder}${product.name[lang]} (${format})`}
-          label={t.buy}
-        />
+        <OrderButton label={t.buy} onClick={() => onOrder({ product })} />
       </div>
     </article>
   );
 }
 
-export default function Collection({ t, lang }) {
+export default function Collection({ t, lang, onOrder }) {
   return (
     <section id="collection">
       <div className="wrap">
@@ -32,7 +29,7 @@ export default function Collection({ t, lang }) {
         <p className="sub">{t.collectionText}</p>
         <div className="grid">
           {PRODUCTS.map((p) => (
-            <ProductCard key={p.id} product={p} t={t} lang={lang} />
+            <ProductCard key={p.id} product={p} t={t} lang={lang} onOrder={onOrder} />
           ))}
           <article className="card custom">
             <div className="wall">
@@ -44,7 +41,7 @@ export default function Collection({ t, lang }) {
             <div className="body">
               <h3>{t.customName}</h3>
               <div className="meta">{t.priceToSet}</div>
-              <WhatsAppButton message={t.msgCustom} label={t.customButton} ghost />
+              <OrderButton label={t.customButton} onClick={() => onOrder({ custom: true })} ghost />
             </div>
           </article>
         </div>

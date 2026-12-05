@@ -120,3 +120,28 @@ button.frame:hover .zoom-badge { opacity: 1; }
 .frame.portrait, .lb-frame.portrait { --b: 4.35cqw; }
 .frame img { width: calc(100% - 2 * var(--b)); margin: var(--b); }
 .lb-view { margin: var(--b); }
+
+/* Order buttons and form */
+button.wa { font: inherit; font-weight: 600; cursor: pointer; }
+.ov { position: fixed; inset: 0; z-index: 60; background: rgba(11, 11, 11, .45); display: grid; place-items: center; padding: 16px; overflow-y: auto; animation: lb-in .2s ease; }
+.sheet-form { position: relative; background: #fff; width: min(100%, 520px); padding: 28px clamp(18px, 4vw, 32px) 24px; box-shadow: 0 30px 80px rgba(0, 0, 0, .3); margin: auto; }
+.sheet-form h2 { font-size: 26px; margin: 0 48px 6px 0; }
+[dir=rtl] .sheet-form h2 { margin: 0 0 6px 48px; }
+.sheet-form .lb-close { top: 14px; inset-inline-end: 14px; width: 40px; height: 40px; font-size: 24px; }
+.sheet-form .item { margin: 0 0 18px; color: var(--mute); font-size: 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.sheet-form .item .ayah { font: 700 20px "Aref Ruqaa", serif; color: var(--ink); direction: rtl; }
+.sheet-form form { display: grid; gap: 14px; }
+.sheet-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 460px) { .sheet-form .row { grid-template-columns: 1fr; } }
+.f { display: grid; gap: 5px; }
+.f label { font-size: 14px; font-weight: 600; }
+.f input, .f textarea { font: inherit; font-size: 16px; color: var(--ink); border: 1.5px solid #cfcfcf; border-radius: 10px; padding: 11px 12px; background: #fff; min-height: 46px; resize: vertical; }
+.f input:focus, .f textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(11, 11, 11, .12); }
+[dir=rtl] .f input[dir=ltr] { text-align: right; }
+.f.bad input, .f.bad textarea { border-color: #b3261e; }
+.f .err { color: #b3261e; font-size: 13px; }
+.sheet-form .note { margin: 0; color: var(--mute); font-size: 13px; }
+.sheet-form .note.small { font-size: 12px; text-align: center; }
+.sheet-form .submit { justify-content: center; width: 100%; font-size: 16px; }
+.sheet-form .done { display: grid; gap: 14px; justify-items: start; }
+.sheet-form .done p { margin: 0; }

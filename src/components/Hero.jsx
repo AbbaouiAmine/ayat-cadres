@@ -1,8 +1,8 @@
 import { FEATURED_ID, PRODUCTS } from '../products.js';
 import Frame from './Frame.jsx';
-import WhatsAppButton from './WhatsAppButton.jsx';
+import OrderButton from './OrderButton.jsx';
 
-export default function Hero({ t, lang }) {
+export default function Hero({ t, lang, onOrder }) {
   const featured = PRODUCTS.find((p) => p.id === FEATURED_ID) || PRODUCTS[0];
   return (
     <div className="wrap hero">
@@ -11,7 +11,7 @@ export default function Hero({ t, lang }) {
         <h1>{t.title}</h1>
         <p className="lead">{t.lead}</p>
         <div className="cta">
-          <WhatsAppButton message={t.msgOrder + featured.name[lang]} label={t.order} />
+          <OrderButton label={t.order} onClick={() => onOrder({ product: featured })} />
           <a className="wa ghost" href="#collection">
             <span>{t.seeCollection}</span>
           </a>

@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { DEFAULT_LANG } from './config.js';
 import { LANGUAGES, TEXTS } from './i18n.js';
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
 import Collection from './components/Collection.jsx';
 import Steps from './components/Steps.jsx';
+import OrderForm from './components/OrderForm.jsx';
 
 const STORAGE_KEY = 'lang';
 
@@ -24,6 +25,8 @@ function initialLang() {
 export default function App() {
   const [lang, setLang] = useState(initialLang);
   const t = TEXTS[lang];
+  const [order, setOrder] = useState(null); // { product } or { custom: true } while the form is open
+  const closeOrder = useCallback(() => setOrder(null), []);
 
   useEffect(() => {
     const { dir } = LANGUAGES.find((l) => l.code === lang);
@@ -42,8 +45,8 @@ export default function App() {
       <div className="notice">{t.slogan}</div>
       <Header t={t} lang={lang} onLang={setLang} />
       <main>
-        <Hero t={t} lang={lang} />
-        <Collection t={t} lang={lang} />
+        <Hero t={t} lang={lang} onOrder={setOrder} />
+        <Collection t={t} lang={lang} onOrder={setOrder} />
         <Steps t={t} />
       </main>
       <footer>
@@ -57,6 +60,7 @@ export default function App() {
           </span>
         </div>
       </footer>
+      {order && <OrderForm order={order} t={t} lang={lang} onClose={closeOrder} />}
     </>
   );
 }

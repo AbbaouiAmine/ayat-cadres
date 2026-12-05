@@ -1,5 +1,5 @@
 import { LANGUAGES } from '../i18n.js';
-import WhatsAppButton from './WhatsAppButton.jsx';
+import { BagIcon } from './OrderButton.jsx';
 
 export default function Header({ t, lang, onLang }) {
   return (
@@ -22,7 +22,10 @@ export default function Header({ t, lang, onLang }) {
             </button>
           ))}
         </div>
-        <WhatsAppButton message={t.msgQuestion} label={t.whatsapp} className="top" />
+        <a className="wa top" href="#collection" aria-label={t.buy}>
+          <BagIcon />
+          <span>{t.buy}</span>
+        </a>
       </div>
     </header>
   );

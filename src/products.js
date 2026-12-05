@@ -91,6 +91,17 @@ export const PRODUCTS = [
     },
     price: null,
   },
+  {
+    id: 'al-kahf-23-24',
+    image: 'ayat/kahf23.jpg',
+    orientation: 'landscape',
+    name: {
+      ar: 'سورة الكهف · ٢٣ - ٢٤',
+      fr: 'Sourate al-Kahf, versets 23-24',
+      en: 'Surah Al-Kahf, verses 23-24',
+    },
+    price: null,
+  },
 ];
 
 // The product shown large on the home section.

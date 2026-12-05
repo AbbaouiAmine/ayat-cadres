@@ -25,6 +25,17 @@ export const PRODUCTS = [
     },
     price: null,
   },
+  {
+    id: 'al-kahf-110',
+    image: 'ayat/kahf110.jpg',
+    orientation: 'landscape',
+    name: {
+      ar: 'سورة الكهف · ١١٠',
+      fr: 'Sourate al-Kahf, verset 110',
+      en: 'Surah Al-Kahf, verse 110',
+    },
+    price: null,
+  },
 ];
 
 // The product shown large on the home section.

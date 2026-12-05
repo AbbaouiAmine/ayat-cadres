@@ -1,0 +1,57 @@
+import { useEffect, useState } from 'react';
+import { DEFAULT_LANG, SHOW_SAMPLE_NOTICE } from './config.js';
+import { LANGUAGES, TEXTS } from './i18n.js';
+import Header from './components/Header.jsx';
+import Hero from './components/Hero.jsx';
+import Collection from './components/Collection.jsx';
+import Steps from './components/Steps.jsx';
+
+const STORAGE_KEY = 'lang';
+
+function initialLang() {
+  // ?lang=fr in the address wins, so a link can be shared in a given language
+  const fromUrl = new URLSearchParams(window.location.search).get('lang');
+  if (fromUrl && TEXTS[fromUrl]) return fromUrl;
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved && TEXTS[saved]) return saved;
+  } catch (e) {
+    // storage unavailable (private mode): use the default
+  }
+  return DEFAULT_LANG;
+}
+
+export default function App() {
+  const [lang, setLang] = useState(initialLang);
+  const t = TEXTS[lang];
+
+  useEffect(() => {
+    const { dir } = LANGUAGES.find((l) => l.code === lang);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = dir;
+    document.title = t.brand;
+    try {
+      localStorage.setItem(STORAGE_KEY, lang);
+    } catch (e) {
+      // ignore
+    }
+  }, [lang, t.brand]);
+
+  return (
+    <>
+      {SHOW_SAMPLE_NOTICE && <div className="notice">{t.notice}</div>}
+      <Header t={t} lang={lang} onLang={setLang} />
+      <main>
+        <Hero t={t} lang={lang} />
+        <Collection t={t} lang={lang} />
+        <Steps t={t} />
+      </main>
+      <footer>
+        <div className="wrap">
+          <span>{t.brand}</span>
+          <span>{t.footer}</span>
+        </div>
+      </footer>
+    </>
+  );
+}

@@ -1,0 +1,25 @@
+import { FEATURED_ID, PRODUCTS } from '../products.js';
+import Frame from './Frame.jsx';
+import WhatsAppButton from './WhatsAppButton.jsx';
+
+export default function Hero({ t, lang }) {
+  const featured = PRODUCTS.find((p) => p.id === FEATURED_ID) || PRODUCTS[0];
+  return (
+    <div className="wrap hero">
+      <div>
+        <p className="kicker">سَنُرِيهِمْ آيَاتِنَا فِي الْآفَاقِ</p>
+        <h1>{t.title}</h1>
+        <p className="lead">{t.lead}</p>
+        <div className="cta">
+          <WhatsAppButton message={t.msgOrder + featured.name[lang]} label={t.order} />
+          <a className="wa ghost" href="#collection">
+            <span>{t.seeCollection}</span>
+          </a>
+        </div>
+      </div>
+      <div className="wall">
+        <Frame product={featured} lang={lang} />
+      </div>
+    </div>
+  );
+}

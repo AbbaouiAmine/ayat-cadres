@@ -1,15 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
-const ZOOM = 2.6;
+const ZOOM = 2.5;
 
-/** Full-screen view of a framed print; click or tap it to zoom into the frame and the text. */
+/**
+ * Full-screen view of a framed print. The whole frame always stays visible;
+ * a round magnifier follows the mouse (or the finger) and shows the detail,
+ * the black moulding included near the edges.
+ */
 export default function Lightbox({ product, lang, t, onClose }) {
-  const [zoomed, setZoomed] = useState(false);
-  const [origin, setOrigin] = useState('50% 50%');
+  const [lens, setLens] = useState(null); // {x, y, w}: pointer position and stage width, in px
   const closeRef = useRef(null);
   const base = import.meta.env.BASE_URL;
   const [src, setSrc] = useState(`${base}${product.image.replace('ayat/', 'ayat/large/')}`);
+  const fallback = () => setSrc(`${base}${product.image}`);
 
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose();
@@ -23,15 +27,24 @@ export default function Lightbox({ product, lang, t, onClose }) {
     };
   }, [onClose]);
 
-  // the zoom follows the pointer (mouse hover, or finger drag once zoomed)
   const follow = (e) => {
     const r = e.currentTarget.getBoundingClientRect();
-    // the outer 12% on each side already reaches the edge, so the moulding is easy to see
-    const edge = (v) => Math.min(100, Math.max(0, ((v - 0.12) / 0.76) * 100));
-    const x = edge((e.clientX - r.left) / r.width);
-    const y = edge((e.clientY - r.top) / r.height);
-    setOrigin(`${x.toFixed(1)}% ${y.toFixed(1)}%`);
+    setLens({
+      x: Math.min(r.width, Math.max(0, e.clientX - r.left)),
+      y: Math.min(r.height, Math.max(0, e.clientY - r.top)),
+      w: r.width,
+    });
   };
+
+  const framed = (style) => (
+    <div className={`lb-frame ${product.orientation}`} style={style}>
+      <div className="lb-view">
+        <img src={src} alt={style ? '' : product.name[lang]} onError={fallback} draggable="false" />
+      </div>
+    </div>
+  );
+
+  const size = lens && Math.round(Math.min(320, Math.max(150, lens.w * 0.4)));
 
   return createPortal(
     <div className="lb" role="dialog" aria-modal="true" aria-label={product.name[lang]} onClick={onClose}>
@@ -39,27 +52,31 @@ export default function Lightbox({ product, lang, t, onClose }) {
         ×
       </button>
       <div
-        className={`lb-stage ${product.orientation}${zoomed ? ' on' : ''}`}
-        onClick={(e) => {
-          e.stopPropagation();
-          setZoomed((z) => !z);
-        }}
+        className={`lb-stage ${product.orientation}`}
+        onClick={(e) => e.stopPropagation()}
         onPointerMove={follow}
         onPointerDown={follow}
+        onPointerLeave={() => setLens(null)}
+        onPointerUp={(e) => e.pointerType !== 'mouse' && setLens(null)}
+        onPointerCancel={() => setLens(null)}
       >
-        {/* the whole framed print is zoomed, so the moulding stays visible */}
-        <div
-          className={`lb-frame ${product.orientation}`}
-          style={{ transformOrigin: origin, transform: zoomed ? `scale(${ZOOM})` : 'none' }}
-        >
-          <div className="lb-view">
-            <img src={src} alt={product.name[lang]} onError={() => setSrc(`${base}${product.image}`)} draggable="false" />
+        {framed()}
+        {lens && (
+          <div
+            className="lb-lens"
+            aria-hidden="true"
+            style={{ width: size, height: size, left: lens.x - size / 2, top: lens.y - size / 2 }}
+          >
+            {framed({
+              width: lens.w * ZOOM,
+              transform: `translate(${size / 2 - lens.x * ZOOM}px, ${size / 2 - lens.y * ZOOM}px)`,
+            })}
           </div>
-        </div>
+        )}
       </div>
       <p className="lb-caption" onClick={(e) => e.stopPropagation()}>
         <span className="lb-name">{product.name.ar}</span>
-        <span>{zoomed ? t.zoomOut : t.zoomIn}</span>
+        <span>{t.zoomHint}</span>
       </p>
     </div>,
     document.body,

@@ -9,8 +9,7 @@ export const LANGUAGES = [
 export const TEXTS = {
   ar: {
     enlarge: 'تكبير',
-    zoomIn: 'انقر على اللوحة لتكبير النص',
-    zoomOut: 'انقر مرة أخرى للتصغير',
+    zoomHint: 'مرّر الفأرة أو إصبعك على الإطار لتكبير التفاصيل',
     close: 'إغلاق',
     brand: 'آيات · إطارات',
     slogan: 'آياتٌ تُزيّن بيتك وتُذكّر قلبك',
@@ -42,8 +41,7 @@ export const TEXTS = {
   },
   fr: {
     enlarge: 'Agrandir',
-    zoomIn: 'Cliquez sur le cadre pour zoomer sur le texte',
-    zoomOut: 'Cliquez à nouveau pour dézoomer',
+    zoomHint: 'Passez la souris ou le doigt sur le cadre pour voir les détails',
     close: 'Fermer',
     brand: 'Ayat · Cadres',
     slogan: 'Des ayats qui embellissent votre maison et rappellent votre cœur',
@@ -75,8 +73,7 @@ export const TEXTS = {
   },
   en: {
     enlarge: 'Enlarge',
-    zoomIn: 'Click the frame to zoom into the text',
-    zoomOut: 'Click again to zoom out',
+    zoomHint: 'Move your mouse or finger over the frame to see the details',
     close: 'Close',
     brand: 'Ayat · Frames',
     slogan: 'Verses that grace your home and remind your heart',

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { whatsappLink } from '../config.js';
+import { MAX_QUANTITY, totalPrice, whatsappLink } from '../config.js';
 
 const SAVED = 'order-contact';
 
@@ -36,6 +36,8 @@ export default function OrderForm({ order, t, lang, onClose }) {
   const [values, setValues] = useState(() => ({ fullName: '', phone: '', address: '', ayah: '', ...loadContact() }));
   const [errors, setErrors] = useState({});
   const [sentLink, setSentLink] = useState(null);
+  const [quantity, setQuantity] = useState(1);
+  const total = `${totalPrice(quantity)} ${t.currency}`;
   const firstRef = useRef(null);
   const { product, custom } = order;
   const format = product && t[product.orientation];
@@ -84,6 +86,8 @@ export default function OrderForm({ order, t, lang, onClose }) {
       t.msgNewOrder,
       `• ${t.fItem}: ${item}`,
       ...(custom ? [`• ${t.fAyah}: ${values.ayah.trim()}`] : []),
+      `• ${t.fQuantity}: ${quantity}`,
+      `• ${t.fTotal}: ${total} (${t.freeDelivery})`,
       `• ${t.fFullName}: ${fullName.trim()}`,
       `• ${t.fPhone}: ${pretty(phone)}`,
       `• ${t.fAddress}: ${address.trim()}`,
@@ -127,9 +131,36 @@ export default function OrderForm({ order, t, lang, onClose }) {
         ) : (
           <form onSubmit={submit} noValidate>
             {custom && field('ayah', t.fAyah, { rows: 2, placeholder: t.fAyahHint, ref: firstRef })}
+            <div className="f">
+              <span className="lbl" id="q-label">
+                {t.fQuantity}
+              </span>
+              <div className="qty" role="radiogroup" aria-labelledby="q-label">
+                {Array.from({ length: MAX_QUANTITY }, (_, i) => i + 1).map((n) => (
+                  <button
+                    key={n}
+                    type="button"
+                    role="radio"
+                    aria-checked={quantity === n}
+                    onClick={() => setQuantity(n)}
+                  >
+                    <b>{n}</b>
+                    <small>
+                      {totalPrice(n)} {t.currency}
+                    </small>
+                  </button>
+                ))}
+              </div>
+              {quantity > 1 && <span className="hint">{t.fQuantityHint}</span>}
+            </div>
             {field('fullName', t.fFullName, { autoComplete: 'name', ref: custom ? undefined : firstRef })}
             {field('phone', t.fPhone, { type: 'tel', inputMode: 'tel', autoComplete: 'tel', dir: 'ltr', placeholder: '06 12 34 56 78' })}
             {field('address', t.fAddress, { rows: 3, autoComplete: 'street-address', placeholder: t.fAddressHint })}
+            <p className="total">
+              <span>{t.fTotal}</span>
+              <b>{total}</b>
+              <small>{t.freeDelivery}</small>
+            </p>
             <button type="submit" className="wa submit">
               {t.fSubmit}
             </button>

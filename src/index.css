@@ -158,3 +158,23 @@ button.wa { font: inherit; font-weight: 600; cursor: pointer; }
 .search .clear { position: absolute; inset-inline-end: 6px; top: 50%; translate: 0 -50%; width: 38px; height: 38px; border-radius: 50%; border: 0; background: none; font: 400 24px/1 Inter, sans-serif; color: var(--mute); cursor: pointer; }
 .search .clear:hover { background: var(--wall); color: var(--ink); }
 .results { min-height: 1.6em; margin: 0 0 16px; color: var(--mute); font-size: 14px; }
+
+/* Prices */
+.card .price, .hero-price b { font-weight: 700; color: var(--ink); }
+.card .price { font-size: 15px; margin: 2px 0 6px; }
+.offer { display: inline-block; margin: -16px 0 28px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; padding: 6px 14px; border-radius: 999px; }
+.hero-price { margin: -12px 0 26px; display: grid; gap: 2px; }
+.hero-price b { font-size: 18px; }
+.hero-price span { color: var(--mute); font-size: 14px; }
+.f .lbl { font-size: 14px; font-weight: 600; }
+.f .hint { color: var(--mute); font-size: 13px; }
+.qty { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.qty button { border: 1.5px solid #cfcfcf; background: #fff; border-radius: 10px; padding: 8px 4px; cursor: pointer; display: grid; gap: 2px; font: inherit; color: var(--ink); }
+.qty button b { font-size: 17px; }
+.qty button small { font-size: 12px; color: var(--mute); white-space: nowrap; }
+.qty button[aria-checked=true] { border-color: var(--ink); background: var(--ink); color: #fff; }
+.qty button[aria-checked=true] small { color: #ddd; }
+.qty button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.sheet-form .total { margin: 2px 0 0; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 14px; }
+.sheet-form .total b { font: 700 24px "Space Grotesk", sans-serif; }
+.sheet-form .total small { color: var(--mute); }

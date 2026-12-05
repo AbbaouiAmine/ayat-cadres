@@ -1,13 +1,13 @@
 import { useMemo, useState } from 'react';
 import { PRODUCTS } from '../products.js';
 import { searchProducts } from '../search.js';
+import { withPrices } from '../price.js';
 import Frame from './Frame.jsx';
 import OrderButton from './OrderButton.jsx';
 
 function ProductCard({ product, t, lang, onOrder }) {
   const format = t[product.orientation];
   const meta = lang === 'ar' ? format : `${product.name[lang]} · ${format}`;
-  const price = product.price ? product.price[lang] : t.priceToSet;
   return (
     <article className="card">
       <div className="wall">
@@ -16,7 +16,7 @@ function ProductCard({ product, t, lang, onOrder }) {
       <div className="body">
         <h3 className="ayah-name">{product.name.ar}</h3>
         <div className="meta">{meta}</div>
-        <div className="meta">{price}</div>
+        <div className="price">{withPrices(t.priceFrom)}</div>
         <OrderButton label={t.buy} onClick={() => onOrder({ product })} />
       </div>
     </article>
@@ -48,6 +48,7 @@ export default function Collection({ t, lang, onOrder }) {
       <div className="wrap">
         <h2>{t.collectionTitle}</h2>
         <p className="sub">{t.collectionText}</p>
+        <p className="offer">{withPrices(t.offers)}</p>
         <div className="search-row">
           <div className="search" role="search">
             <SearchIcon />
@@ -86,7 +87,7 @@ export default function Collection({ t, lang, onOrder }) {
             </div>
             <div className="body">
               <h3>{t.customName}</h3>
-              <div className="meta">{t.priceToSet}</div>
+              <div className="price">{withPrices(t.priceFrom)}</div>
               <OrderButton label={t.customButton} onClick={() => onOrder({ custom: true })} ghost />
             </div>
           </article>

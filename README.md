@@ -17,7 +17,7 @@ npm run dev
 
 1. `src/config.js` : mettre le vrai numéro WhatsApp (`WHATSAPP_NUMBER`, chiffres seulement, avec l'indicatif du pays).
 2. `src/i18n.js` : le nom du site (`brand`) et les textes, dans les trois langues.
-3. `src/products.js` : les prix (`price`), ou laisser `null` pour afficher « Prix : à définir ».
+3. `src/config.js` : les prix (`PRICES` pour 1, 2 et 3 cadres, `EXTRA_FRAME` au-delà), livraison incluse.
 
 ## Ajouter un cadre
 

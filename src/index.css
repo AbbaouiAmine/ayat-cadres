@@ -14,8 +14,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Inter
 img { max-width: 100%; }
 
 .wrap { max-width: 1180px; margin: auto; padding-left: max(5vw, 16px); padding-right: max(5vw, 16px); }
-.notice { background: var(--ink); color: #fff; font-size: 14px; text-align: center; padding: 7px 16px; letter-spacing: .01em; }
-[dir=rtl] .notice { font: 700 18px/1.5 "Aref Ruqaa", serif; letter-spacing: 0; padding: 4px 16px; }
+.notice { background: var(--ink); color: #fff; font-size: 13px; text-align: center; padding: 6px 16px; }
 
 /* Header */
 header { border-bottom: 1px solid var(--line); position: sticky; top: 0; background: rgba(255, 255, 255, .94); backdrop-filter: blur(8px); z-index: 5; }

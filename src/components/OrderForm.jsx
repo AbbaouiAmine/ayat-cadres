@@ -4,13 +4,20 @@ import { whatsappLink } from '../config.js';
 
 const SAVED = 'order-contact';
 
-/** Moroccan numbers only: 06/07/05 + 8 digits, with or without +212 / 00212. Returns +212XXXXXXXXX or null. */
-export function moroccanPhone(value) {
-  const m = value.replace(/[\s.\-()]/g, '').match(/^(?:\+212|00212|212|0)([5-7]\d{8})$/);
-  return m ? `+212${m[1]}` : null;
+/**
+ * Any phone number, local or international (8 to 15 digits, optional + or 00).
+ * A Moroccan local number (06/07/05 + 8 digits) gets +212, so the shop can call it back directly.
+ * Returns the number to show in the order, or null when it does not look like a phone number.
+ */
+export function normalizePhone(value) {
+  const s = value.replace(/[\s.\-()]/g, '');
+  if (/^0[5-7]\d{8}$/.test(s)) return `+212${s.slice(1)}`;
+  const intl = s.startsWith('00') ? `+${s.slice(2)}` : s;
+  return /^\+?\d{8,15}$/.test(intl) ? intl : null;
 }
 
-const pretty = (p) => `+212 ${p.slice(4, 7)} ${p.slice(7, 9)} ${p.slice(9, 11)} ${p.slice(11)}`;
+const pretty = (p) =>
+  /^\+212\d{9}$/.test(p) ? `+212 ${p.slice(4, 7)} ${p.slice(7, 9)} ${p.slice(9, 11)} ${p.slice(11)}` : p;
 
 function loadContact() {
   try {
@@ -60,7 +67,7 @@ export default function OrderForm({ order, t, lang, onClose }) {
     required.forEach((k) => {
       if (!values[k].trim()) er[k] = t.fRequired;
     });
-    const phone = moroccanPhone(values.phone);
+    const phone = normalizePhone(values.phone);
     if (values.phone.trim() && !phone) er.phone = t.fPhoneError;
     setErrors(er);
     if (Object.keys(er).length) {
@@ -123,7 +130,6 @@ export default function OrderForm({ order, t, lang, onClose }) {
             {field('fullName', t.fFullName, { autoComplete: 'name', ref: custom ? undefined : firstRef })}
             {field('phone', t.fPhone, { type: 'tel', inputMode: 'tel', autoComplete: 'tel', dir: 'ltr', placeholder: '06 12 34 56 78' })}
             {field('address', t.fAddress, { rows: 3, autoComplete: 'street-address', placeholder: t.fAddressHint })}
-            <p className="note">{t.fMorocco}</p>
             <button type="submit" className="wa submit">
               {t.fSubmit}
             </button>

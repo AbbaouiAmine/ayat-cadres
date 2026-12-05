@@ -175,6 +175,13 @@ button.wa { font: inherit; font-weight: 600; cursor: pointer; }
 .qty button[aria-checked=true] { border-color: var(--ink); background: var(--ink); color: #fff; }
 .qty button[aria-checked=true] small { color: #ddd; }
 .qty button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.sheet-form .total { margin: 2px 0 0; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 14px; }
-.sheet-form .total b { font: 700 24px "Space Grotesk", sans-serif; }
-.sheet-form .total small { color: var(--mute); }
+
+.bill { margin: 2px 0 0; border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 6px; }
+.bill div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.bill dt { color: var(--mute); font-size: 15px; }
+.bill dd { margin: 0; font-weight: 600; }
+.bill s { color: var(--mute); font-weight: 400; margin-inline-end: 6px; }
+.bill .free { color: #1b7a3a; font-weight: 700; }
+.bill .sum { border-top: 1px dashed var(--line); padding-top: 8px; margin-top: 2px; }
+.bill .sum dt { color: var(--ink); font-weight: 600; }
+.bill .sum dd { font: 700 24px "Space Grotesk", sans-serif; }

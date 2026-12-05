@@ -6,6 +6,8 @@ export const WHATSAPP_NUMBER = '212600000000';
 
 // Prices in dirhams, delivery included. A bundle price applies to any frames ordered together.
 export const PRICES = { 1: 149, 2: 249, 3: 339 };
+// usual delivery price, shown crossed out: delivery is free for the customer
+export const DELIVERY_VALUE = 40;
 // each frame beyond the largest bundle above
 export const EXTRA_FRAME = 110;
 // largest quantity offered in the order form

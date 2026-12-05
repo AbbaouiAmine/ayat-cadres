@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { MAX_QUANTITY, totalPrice, whatsappLink } from '../config.js';
+import { DELIVERY_VALUE, MAX_QUANTITY, totalPrice, whatsappLink } from '../config.js';
 
 const SAVED = 'order-contact';
 
@@ -87,7 +87,7 @@ export default function OrderForm({ order, t, lang, onClose }) {
       `• ${t.fItem}: ${item}`,
       ...(custom ? [`• ${t.fAyah}: ${values.ayah.trim()}`] : []),
       `• ${t.fQuantity}: ${quantity}`,
-      `• ${t.fTotal}: ${total} (${t.freeDelivery})`,
+      `• ${t.fTotal}: ${total} (${t.freeDelivery} · ${t.cod})`,
       `• ${t.fFullName}: ${fullName.trim()}`,
       `• ${t.fPhone}: ${pretty(phone)}`,
       `• ${t.fAddress}: ${address.trim()}`,
@@ -156,11 +156,28 @@ export default function OrderForm({ order, t, lang, onClose }) {
             {field('fullName', t.fFullName, { autoComplete: 'name', ref: custom ? undefined : firstRef })}
             {field('phone', t.fPhone, { type: 'tel', inputMode: 'tel', autoComplete: 'tel', dir: 'ltr', placeholder: '06 12 34 56 78' })}
             {field('address', t.fAddress, { rows: 3, autoComplete: 'street-address', placeholder: t.fAddressHint })}
-            <p className="total">
-              <span>{t.fTotal}</span>
-              <b>{total}</b>
-              <small>{t.freeDelivery}</small>
-            </p>
+            {/* the usual delivery price is shown crossed out: the customer sees it is offered */}
+            <dl className="bill">
+              <div>
+                <dt>
+                  {t.fFrames} × {quantity}
+                </dt>
+                <dd>{total}</dd>
+              </div>
+              <div>
+                <dt>{t.fDelivery}</dt>
+                <dd>
+                  <s>
+                    {DELIVERY_VALUE} {t.currency}
+                  </s>{' '}
+                  <span className="free">{t.fFree}</span>
+                </dd>
+              </div>
+              <div className="sum">
+                <dt>{t.fToPay}</dt>
+                <dd>{total}</dd>
+              </div>
+            </dl>
             <button type="submit" className="wa submit">
               {t.fSubmit}
             </button>

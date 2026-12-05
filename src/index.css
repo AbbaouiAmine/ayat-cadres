@@ -56,6 +56,7 @@ h2 { font: 700 clamp(28px, 3.4vw, 40px)/1.1 "Space Grotesk", sans-serif; letter-
 .frame { background: #111; padding: clamp(8px, 1.3vw, 14px); box-shadow: 0 2px 3px rgba(0, 0, 0, .18), 0 22px 40px rgba(0, 0, 0, .16); width: 100%; }
 .frame img { display: block; width: 100%; height: auto; background: #fff; }
 .frame.portrait { width: min(100%, 300px); }
+.card .frame.portrait { width: 64%; }
 
 /* Sections */
 section { padding-block: clamp(40px, 6vw, 80px); border-top: 1px solid var(--line); scroll-margin-top: 68px; }

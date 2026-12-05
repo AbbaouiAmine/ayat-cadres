@@ -1,4 +1,6 @@
+import { useMemo, useState } from 'react';
 import { PRODUCTS } from '../products.js';
+import { searchProducts } from '../search.js';
 import Frame from './Frame.jsx';
 import OrderButton from './OrderButton.jsx';
 
@@ -21,14 +23,45 @@ function ProductCard({ product, t, lang, onOrder }) {
   );
 }
 
+function SearchIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="7" />
+      <path d="M21 21l-4.3-4.3" />
+    </svg>
+  );
+}
+
 export default function Collection({ t, lang, onOrder }) {
+  const [query, setQuery] = useState('');
+  const found = useMemo(() => searchProducts(PRODUCTS, query), [query]);
+  const searching = query.trim() !== '';
   return (
     <section id="collection">
       <div className="wrap">
         <h2>{t.collectionTitle}</h2>
         <p className="sub">{t.collectionText}</p>
+        <div className="search" role="search">
+          <SearchIcon />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={t.searchPlaceholder}
+            aria-label={t.searchPlaceholder}
+            enterKeyHint="search"
+          />
+          {searching && (
+            <button type="button" className="clear" onClick={() => setQuery('')} aria-label={t.searchClear}>
+              ×
+            </button>
+          )}
+        </div>
+        <p className="results" aria-live="polite">
+          {searching && (found.length ? `${t.searchResults} ${found.length}` : t.searchNone)}
+        </p>
         <div className="grid">
-          {PRODUCTS.map((p) => (
+          {found.map((p) => (
             <ProductCard key={p.id} product={p} t={t} lang={lang} onOrder={onOrder} />
           ))}
           <article className="card custom">

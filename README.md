@@ -22,7 +22,8 @@ npm run dev
 ## Ajouter un cadre
 
 1. Mettre l'image dans `public/ayat/` (JPEG sur fond blanc, environ 1400 px de large).
-2. Ajouter une entrée dans `src/products.js` : `id`, `image`, `orientation` (`landscape` ou `portrait`) et le nom dans les trois langues.
+2. Mettre la version haute définition (environ 2800 px de large) dans `public/ayat/large/`, sous le même nom ; c'est elle que montre la loupe.
+3. Ajouter une entrée dans `src/products.js` : `id`, `image`, `orientation` (`landscape` ou `portrait`), le nom dans les trois langues, `text` (le texte arabe de l'ayah) et, si besoin, `keywords` (autres orthographes, par exemple « yassine yasin »). La recherche utilise le nom, le texte et les mots-clés.
 
 ## Publier sur GitHub Pages
 

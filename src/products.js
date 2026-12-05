@@ -102,6 +102,50 @@ export const PRODUCTS = [
     },
     price: null,
   },
+  {
+    id: 'al-kafirun',
+    image: 'ayat/kafirun.jpg',
+    orientation: 'portrait',
+    name: {
+      ar: 'سورة الكافرون',
+      fr: 'Sourate al-Kafirun',
+      en: 'Surah Al-Kafirun',
+    },
+    price: null,
+  },
+  {
+    id: 'an-nas',
+    image: 'ayat/nas.jpg',
+    orientation: 'portrait',
+    name: {
+      ar: 'سورة الناس',
+      fr: 'Sourate an-Nas',
+      en: 'Surah An-Nas',
+    },
+    price: null,
+  },
+  {
+    id: 'al-alaq',
+    image: 'ayat/alaq.jpg',
+    orientation: 'landscape',
+    name: {
+      ar: 'سورة العلق',
+      fr: 'Sourate al-Alaq',
+      en: 'Surah Al-Alaq',
+    },
+    price: null,
+  },
+  {
+    id: 'al-waqia-77-80',
+    image: 'ayat/waqia77.jpg',
+    orientation: 'landscape',
+    name: {
+      ar: 'سورة الواقعة · ٧٧ - ٨٠',
+      fr: 'Sourate al-Waqi'a, versets 77-80',
+      en: 'Surah Al-Waqi'a, verses 77-80',
+    },
+    price: null,
+  },
 ];
 
 // The product shown large on the home section.

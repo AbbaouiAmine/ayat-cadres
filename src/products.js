@@ -141,8 +141,8 @@ export const PRODUCTS = [
     orientation: 'landscape',
     name: {
       ar: 'سورة الواقعة · ٧٧ - ٨٠',
-      fr: 'Sourate al-Waqi'a, versets 77-80',
-      en: 'Surah Al-Waqi'a, verses 77-80',
+      fr: 'Sourate al-Waqi’a, versets 77-80',
+      en: 'Surah Al-Waqi’a, verses 77-80',
     },
     price: null,
   },

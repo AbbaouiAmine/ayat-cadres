@@ -157,6 +157,28 @@ export const PRODUCTS = [
     },
     price: null,
   },
+  {
+    id: 'yusuf-87',
+    image: 'ayat/yusuf87.jpg',
+    orientation: 'landscape',
+    name: {
+      ar: 'سورة يوسف · ٨٧',
+      fr: 'Sourate Yusuf, verset 87',
+      en: 'Surah Yusuf, verse 87',
+    },
+    price: null,
+  },
+  {
+    id: 'al-muminun-118',
+    image: 'ayat/muminun118.jpg',
+    orientation: 'landscape',
+    name: {
+      ar: 'سورة المؤمنون · ١١٨',
+      fr: 'Sourate al-Mu’minun, verset 118',
+      en: 'Surah Al-Mu’minun, verse 118',
+    },
+    price: null,
+  },
 ];
 
 // The product shown large on the home section.

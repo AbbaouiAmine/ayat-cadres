@@ -15,7 +15,7 @@ npm run dev
 
 ## Avant la mise en ligne
 
-1. `src/config.js` : mettre le vrai numéro WhatsApp (`WHATSAPP_NUMBER`, chiffres seulement, avec l'indicatif du pays), puis passer `SHOW_SAMPLE_NOTICE` à `false`.
+1. `src/config.js` : mettre le vrai numéro WhatsApp (`WHATSAPP_NUMBER`, chiffres seulement, avec l'indicatif du pays).
 2. `src/i18n.js` : le nom du site (`brand`) et les textes, dans les trois langues.
 3. `src/products.js` : les prix (`price`), ou laisser `null` pour afficher « Prix : à définir ».
 

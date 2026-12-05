@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { DEFAULT_LANG, SHOW_SAMPLE_NOTICE } from './config.js';
+import { DEFAULT_LANG } from './config.js';
 import { LANGUAGES, TEXTS } from './i18n.js';
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
@@ -39,7 +39,7 @@ export default function App() {
 
   return (
     <>
-      {SHOW_SAMPLE_NOTICE && <div className="notice">{t.notice}</div>}
+      <div className="notice">{t.slogan}</div>
       <Header t={t} lang={lang} onLang={setLang} />
       <main>
         <Hero t={t} lang={lang} />

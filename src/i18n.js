@@ -9,7 +9,7 @@ export const LANGUAGES = [
 export const TEXTS = {
   ar: {
     brand: 'آيات · إطارات',
-    notice: 'نموذج أولي: الاسم ورقم واتساب والأسعار أمثلة فقط.',
+    slogan: 'آياتٌ تُزيّن بيتك وتُذكّر قلبك',
     whatsapp: 'واتساب',
     title: 'آيات بخط عربي، جاهزة للتأطير',
     lead: 'طباعة بمقاس A4 على خلفية بيضاء، تصلك في إطار أسود. اختر الآية واطلبها برسالة واتساب واحدة.',
@@ -38,7 +38,7 @@ export const TEXTS = {
   },
   fr: {
     brand: 'Ayat · Cadres',
-    notice: 'Maquette : nom, numéro WhatsApp et prix sont des exemples.',
+    slogan: 'Des ayats qui embellissent votre maison et rappellent votre cœur',
     whatsapp: 'WhatsApp',
     title: 'Des ayats calligraphiées, prêtes à encadrer',
     lead: 'Impression A4 sur fond blanc, livrée dans un cadre noir. Choisissez votre ayah et commandez en un message WhatsApp.',
@@ -67,7 +67,7 @@ export const TEXTS = {
   },
   en: {
     brand: 'Ayat · Frames',
-    notice: 'Mockup: name, WhatsApp number and prices are placeholders.',
+    slogan: 'Verses that grace your home and remind your heart',
     whatsapp: 'WhatsApp',
     title: 'Calligraphed ayat, ready to frame',
     lead: 'A4 print on white, delivered in a black frame. Pick your ayah and order with one WhatsApp message.',

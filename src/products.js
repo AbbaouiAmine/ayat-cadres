@@ -61,7 +61,7 @@ export const PRODUCTS = [
   {
     id: 'al-baqara-285-286',
     image: 'ayat/baqara285.jpg',
-    orientation: 'portrait',
+    orientation: 'landscape',
     name: {
       ar: 'سورة البقرة · ٢٨٥ - ٢٨٦',
       fr: 'Sourate al-Baqara, versets 285-286',

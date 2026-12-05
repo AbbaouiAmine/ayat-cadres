@@ -26,7 +26,7 @@ function loadContact() {
  * order: { product } for a frame of the collection, or { custom: true } for another ayah.
  */
 export default function OrderForm({ order, t, lang, onClose }) {
-  const [values, setValues] = useState(() => ({ firstName: '', lastName: '', phone: '', city: '', address: '', ayah: '', ...loadContact() }));
+  const [values, setValues] = useState(() => ({ firstName: '', lastName: '', phone: '', address: '', ayah: '', ...loadContact() }));
   const [errors, setErrors] = useState({});
   const [sentLink, setSentLink] = useState(null);
   const firstRef = useRef(null);
@@ -55,7 +55,7 @@ export default function OrderForm({ order, t, lang, onClose }) {
 
   const submit = (e) => {
     e.preventDefault();
-    const required = ['firstName', 'lastName', 'phone', 'city', 'address', ...(custom ? ['ayah'] : [])];
+    const required = ['firstName', 'lastName', 'phone', 'address', ...(custom ? ['ayah'] : [])];
     const er = {};
     required.forEach((k) => {
       if (!values[k].trim()) er[k] = t.fRequired;
@@ -67,9 +67,9 @@ export default function OrderForm({ order, t, lang, onClose }) {
       document.getElementById(`f-${Object.keys(er)[0]}`)?.focus();
       return;
     }
-    const { firstName, lastName, city, address } = values;
+    const { firstName, lastName, address } = values;
     try {
-      localStorage.setItem(SAVED, JSON.stringify({ firstName, lastName, phone: values.phone, city, address }));
+      localStorage.setItem(SAVED, JSON.stringify({ firstName, lastName, phone: values.phone, address }));
     } catch (err) {
       // storage unavailable: nothing to remember
     }
@@ -80,7 +80,6 @@ export default function OrderForm({ order, t, lang, onClose }) {
       `• ${t.fFirstName}: ${firstName.trim()}`,
       `• ${t.fLastName}: ${lastName.trim()}`,
       `• ${t.fPhone}: ${pretty(phone)}`,
-      `• ${t.fCity}: ${city.trim()}`,
       `• ${t.fAddress}: ${address.trim()}`,
     ];
     const link = whatsappLink(lines.join('\n'));
@@ -127,8 +126,7 @@ export default function OrderForm({ order, t, lang, onClose }) {
               {field('lastName', t.fLastName, { autoComplete: 'family-name' })}
             </div>
             {field('phone', t.fPhone, { type: 'tel', inputMode: 'tel', autoComplete: 'tel', dir: 'ltr', placeholder: '06 12 34 56 78' })}
-            {field('city', t.fCity, { autoComplete: 'address-level2' })}
-            {field('address', t.fAddress, { rows: 2, autoComplete: 'street-address' })}
+            {field('address', t.fAddress, { rows: 3, autoComplete: 'street-address', placeholder: t.fAddressHint })}
             <p className="note">{t.fMorocco}</p>
             <button type="submit" className="wa submit">
               {t.fSubmit}

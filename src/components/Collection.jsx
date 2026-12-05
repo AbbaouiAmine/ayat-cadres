@@ -25,7 +25,14 @@ function ProductCard({ product, t, lang, onOrder }) {
 
 function SearchIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
       <circle cx="11" cy="11" r="7" />
       <path d="M21 21l-4.3-4.3" />
     </svg>
@@ -41,25 +48,29 @@ export default function Collection({ t, lang, onOrder }) {
       <div className="wrap">
         <h2>{t.collectionTitle}</h2>
         <p className="sub">{t.collectionText}</p>
-        <div className="search" role="search">
-          <SearchIcon />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={t.searchPlaceholder}
-            aria-label={t.searchPlaceholder}
-            enterKeyHint="search"
-          />
-          {searching && (
-            <button type="button" className="clear" onClick={() => setQuery('')} aria-label={t.searchClear}>
-              ×
-            </button>
-          )}
+        <div className="search-row">
+          <div className="search" role="search">
+            <SearchIcon />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={t.searchPlaceholder}
+              aria-label={t.searchPlaceholder}
+              enterKeyHint="search"
+            />
+            {searching && (
+              <button type="button" className="clear" onClick={() => setQuery('')} aria-label={t.searchClear}>
+                ×
+              </button>
+            )}
+          </div>
+          {/* how many frames there are, or how many match the search */}
+          <p className="count" aria-live="polite">
+            <span>{searching ? t.searchResults : t.searchTotal}</span> <b>{found.length}</b>
+          </p>
         </div>
-        <p className="results" aria-live="polite">
-          {searching && (found.length ? `${t.searchResults} ${found.length}` : t.searchNone)}
-        </p>
+        <p className="results">{searching && !found.length && t.searchNone}</p>
         <div className="grid">
           {found.map((p) => (
             <ProductCard key={p.id} product={p} t={t} lang={lang} onOrder={onOrder} />
@@ -67,7 +78,9 @@ export default function Collection({ t, lang, onOrder }) {
           <article className="card custom">
             <div className="wall">
               <p>
-                <span className="orn" aria-hidden="true">﴿ ... ﴾</span>
+                <span className="orn" aria-hidden="true">
+                  ﴿ ... ﴾
+                </span>
                 {t.customTitle}
               </p>
             </div>

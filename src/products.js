@@ -83,7 +83,7 @@ export const PRODUCTS = [
   {
     id: 'ya-sin-1-12',
     image: 'ayat/yasin.jpg',
-    orientation: 'portrait',
+    orientation: 'landscape',
     name: {
       ar: 'سورة يس · ١ - ١٢',
       fr: 'Sourate Ya-Sin, versets 1-12',

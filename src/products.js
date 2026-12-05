@@ -146,6 +146,17 @@ export const PRODUCTS = [
     },
     price: null,
   },
+  {
+    id: 'al-baqara-38',
+    image: 'ayat/baqara38.jpg',
+    orientation: 'landscape',
+    name: {
+      ar: 'سورة البقرة · ٣٨',
+      fr: 'Sourate al-Baqara, verset 38',
+      en: 'Surah Al-Baqara, verse 38',
+    },
+    price: null,
+  },
 ];
 
 // The product shown large on the home section.

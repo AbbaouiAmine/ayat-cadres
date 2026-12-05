@@ -8,6 +8,10 @@ export const LANGUAGES = [
 
 export const TEXTS = {
   ar: {
+    enlarge: 'تكبير',
+    zoomIn: 'انقر على اللوحة لتكبير النص',
+    zoomOut: 'انقر مرة أخرى للتصغير',
+    close: 'إغلاق',
     brand: 'آيات · إطارات',
     slogan: 'آياتٌ تُزيّن بيتك وتُذكّر قلبك',
     whatsapp: 'واتساب',
@@ -37,6 +41,10 @@ export const TEXTS = {
     msgCustom: 'السلام عليكم، أريد إطارا بالآية التالية: ',
   },
   fr: {
+    enlarge: 'Agrandir',
+    zoomIn: 'Cliquez sur le cadre pour zoomer sur le texte',
+    zoomOut: 'Cliquez à nouveau pour dézoomer',
+    close: 'Fermer',
     brand: 'Ayat · Cadres',
     slogan: 'Des ayats qui embellissent votre maison et rappellent votre cœur',
     whatsapp: 'WhatsApp',
@@ -66,6 +74,10 @@ export const TEXTS = {
     msgCustom: "Salam, je souhaite un cadre avec l'ayah suivante : ",
   },
   en: {
+    enlarge: 'Enlarge',
+    zoomIn: 'Click the frame to zoom into the text',
+    zoomOut: 'Click again to zoom out',
+    close: 'Close',
     brand: 'Ayat · Frames',
     slogan: 'Verses that grace your home and remind your heart',
     whatsapp: 'WhatsApp',

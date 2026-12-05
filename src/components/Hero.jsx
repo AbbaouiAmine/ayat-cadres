@@ -18,7 +18,7 @@ export default function Hero({ t, lang }) {
         </div>
       </div>
       <div className="wall">
-        <Frame product={featured} lang={lang} />
+        <Frame product={featured} lang={lang} t={t} />
       </div>
     </div>
   );

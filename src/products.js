@@ -80,6 +80,17 @@ export const PRODUCTS = [
     },
     price: null,
   },
+  {
+    id: 'ya-sin-1-12',
+    image: 'ayat/yasin.jpg',
+    orientation: 'portrait',
+    name: {
+      ar: 'سورة يس · ١ - ١٢',
+      fr: 'Sourate Ya-Sin, versets 1-12',
+      en: 'Surah Ya-Sin, verses 1-12',
+    },
+    price: null,
+  },
 ];
 
 // The product shown large on the home section.

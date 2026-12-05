@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import OrderButton from './OrderButton.jsx';
 
 const ZOOM = 2.5;
 
@@ -8,7 +9,7 @@ const ZOOM = 2.5;
  * a round magnifier follows the mouse (or the finger) and shows the detail,
  * the black moulding included near the edges.
  */
-export default function Lightbox({ product, lang, t, onClose }) {
+export default function Lightbox({ product, lang, t, onClose, onOrder }) {
   const [lens, setLens] = useState(null); // {x, y, w}: pointer position and stage width, in px
   const closeRef = useRef(null);
   const base = import.meta.env.BASE_URL;
@@ -78,6 +79,18 @@ export default function Lightbox({ product, lang, t, onClose }) {
         <span className="lb-name">{product.name.ar}</span>
         <span>{t.zoomHint}</span>
       </p>
+      {onOrder && (
+        // order straight from the enlarged view: the zoom closes and the form opens for this frame
+        <div onClick={(e) => e.stopPropagation()}>
+          <OrderButton
+            label={t.order}
+            onClick={() => {
+              onClose();
+              onOrder({ product });
+            }}
+          />
+        </div>
+      )}
     </div>,
     document.body,
   );

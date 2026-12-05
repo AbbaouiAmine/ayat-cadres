@@ -9,7 +9,7 @@ function ProductCard({ product, t, lang, onOrder }) {
   return (
     <article className="card">
       <div className="wall">
-        <Frame product={product} lang={lang} t={t} />
+        <Frame product={product} lang={lang} t={t} onOrder={onOrder} />
       </div>
       <div className="body">
         <h3 className="ayah-name">{product.name.ar}</h3>

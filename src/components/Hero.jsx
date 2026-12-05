@@ -18,7 +18,7 @@ export default function Hero({ t, lang, onOrder }) {
         </div>
       </div>
       <div className="wall">
-        <Frame product={featured} lang={lang} t={t} />
+        <Frame product={featured} lang={lang} t={t} onOrder={onOrder} />
       </div>
     </div>
   );

@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react';
 import Lightbox from './Lightbox.jsx';
 
 /** A print shown in a black frame; clicking it opens the zoomable view. */
-export default function Frame({ product, lang, t }) {
+export default function Frame({ product, lang, t, onOrder }) {
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
   return (
@@ -21,7 +21,7 @@ export default function Frame({ product, lang, t }) {
           </svg>
         </span>
       </button>
-      {open && <Lightbox product={product} lang={lang} t={t} onClose={close} />}
+      {open && <Lightbox product={product} lang={lang} t={t} onClose={close} onOrder={onOrder} />}
     </>
   );
 }

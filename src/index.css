@@ -98,11 +98,11 @@ button.frame:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px;
 .zoom-badge svg { width: 18px; height: 18px; }
 button.frame:hover .zoom-badge { opacity: 1; }
 
-.lb { position: fixed; inset: 0; z-index: 50; background: rgba(246, 246, 244, .98); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 56px 16px 20px; animation: lb-in .2s ease; }
+.lb { position: fixed; inset: 0; z-index: 50; background: rgba(246, 246, 244, .98); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 56px 16px 16px; animation: lb-in .2s ease; }
 @keyframes lb-in { from { opacity: 0; } }
 .lb-stage { position: relative; box-shadow: 0 3px 6px rgba(0, 0, 0, .18), 0 30px 60px rgba(0, 0, 0, .22); cursor: crosshair; touch-action: none; }
-.lb-stage.landscape { width: min(100%, calc((100vh - 150px) * 1.33)); }
-.lb-stage.portrait { width: min(100%, calc((100vh - 150px) * .76)); }
+.lb-stage.landscape { width: min(100%, calc((100vh - 210px) * 1.33)); }
+.lb-stage.portrait { width: min(100%, calc((100vh - 210px) * .76)); }
 .lb-lens { position: absolute; border-radius: 50%; overflow: hidden; pointer-events: none; background: var(--wall); border: 3px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .15), 0 10px 30px rgba(0, 0, 0, .3); }
 .lb-lens .lb-frame { position: absolute; left: 0; top: 0; }
 .lb-view { background: #fff; position: relative; }

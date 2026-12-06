@@ -186,13 +186,12 @@ button.wa { font: inherit; font-weight: 600; cursor: pointer; }
 .bill .sum dt { color: var(--ink); font-weight: 600; }
 .bill .sum dd { font: 700 24px "Space Grotesk", sans-serif; }
 
-/* bottom row of a card: the round price badge on the far left, the order button next to it */
-.card .buy { margin-top: auto; display: flex; align-items: center; gap: 14px; direction: ltr; }
-.card .buy .wa { margin: 0; align-self: center; }
+/* bottom row of a card: the round price badge on the left, the order button on the right */
+.card .buy { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; direction: ltr; }
+.card .buy .wa { margin: 0; align-self: center; padding: 7px 14px; font-size: 14px; min-height: 38px; gap: 8px; }
 [dir="rtl"] .card .buy .wa { direction: rtl; }
 /* price badge: old price crossed out above the current one */
-.tag { flex: none; width: 74px; height: 74px; border-radius: 50%; background: #b3261e; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; box-shadow: 0 4px 12px rgba(0,0,0,.18); pointer-events: none; font-family: system-ui, sans-serif; }
-.tag s { font-size: 13px; opacity: .8; text-decoration-thickness: 2px; }
-.tag b { font-size: 24px; font-weight: 800; margin: 2px 0 1px; }
-.tag small { font-size: 11px; font-weight: 600; }
-@media (max-width: 620px) { .tag { width: 64px; height: 64px; } .tag b { font-size: 20px; } }
+.tag { flex: none; width: 54px; height: 54px; border-radius: 50%; background: #b3261e; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; box-shadow: 0 2px 6px rgba(0,0,0,.15); pointer-events: none; font-family: system-ui, sans-serif; }
+.tag s { font-size: 10px; opacity: .8; text-decoration-thickness: 1.5px; }
+.tag b { font-size: 17px; font-weight: 800; margin: 1px 0; }
+.tag small { font-size: 9px; font-weight: 600; }

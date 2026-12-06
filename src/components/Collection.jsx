@@ -2,8 +2,20 @@ import { useMemo, useState } from 'react';
 import { PRODUCTS } from '../products.js';
 import { searchProducts } from '../search.js';
 import { withPrices } from '../price.js';
+import { OLD_PRICE, PRICES } from '../config.js';
 import Frame from './Frame.jsx';
 import OrderButton from './OrderButton.jsx';
+
+/** Round badge in the bottom-left corner: the old price crossed out above the current one. */
+function PriceTag({ t }) {
+  return (
+    <span className="tag" dir="ltr">
+      <s>{OLD_PRICE}</s>
+      <b>{PRICES[1]}</b>
+      <small>{t.currency}</small>
+    </span>
+  );
+}
 
 function ProductCard({ product, t, lang, onOrder }) {
   const format = t[product.orientation];
@@ -12,11 +24,11 @@ function ProductCard({ product, t, lang, onOrder }) {
     <article className="card">
       <div className="wall">
         <Frame product={product} lang={lang} t={t} onOrder={onOrder} />
+        <PriceTag t={t} />
       </div>
       <div className="body">
         <h3 className="ayah-name">{product.name.ar}</h3>
         <div className="meta">{meta}</div>
-        <div className="price">{withPrices(t.priceFrom)}</div>
         <OrderButton label={t.buy} onClick={() => onOrder({ product })} />
       </div>
     </article>
@@ -84,10 +96,10 @@ export default function Collection({ t, lang, onOrder }) {
                 </span>
                 {t.customTitle}
               </p>
+              <PriceTag t={t} />
             </div>
             <div className="body">
               <h3>{t.customName}</h3>
-              <div className="price">{withPrices(t.priceFrom)}</div>
               <OrderButton label={t.customButton} onClick={() => onOrder({ custom: true })} ghost />
             </div>
           </article>

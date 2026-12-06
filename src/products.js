@@ -312,5 +312,69 @@ export const HADITHS = [
   },
 ];
 
+// Adhkar quoted by Ibn al-Qayyim in al-Wabil al-Sayyib: same shape and price, shown in their own collection.
+export const ADHKAR = [
+  {
+    id: 'dhikr-subhan',
+    image: 'ayat/dhikr_subhan.jpg',
+    orientation: 'landscape',
+    name: {
+      ar: 'سبحان الله وبحمده سبحان الله العظيم',
+      fr: 'Dhikr : Subhan Allah wa bihamdihi, Subhan Allah al-‘Azim',
+      en: 'Dhikr: Subhan Allah wa bihamdihi, Subhan Allah al-‘Azim',
+    },
+    text: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ سُبْحَانَ اللَّهِ الْعَظِيمِ متفق عليه',
+    keywords: 'dhikr tasbih subhan bukhari muslim wabil',
+  },
+  {
+    id: 'dhikr-tahlil',
+    image: 'ayat/dhikr_tahlil.jpg',
+    orientation: 'landscape',
+    name: {
+      ar: 'لا إله إلا الله وحده لا شريك له',
+      fr: 'Dhikr : La ilaha illa Allah wahdahu la sharika lah',
+      en: 'Dhikr: La ilaha illa Allah wahdahu la sharika lah',
+    },
+    text: 'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ متفق عليه',
+    keywords: 'dhikr tahlil bukhari muslim wabil',
+  },
+  {
+    id: 'dhikr-istighfar',
+    image: 'ayat/dhikr_istighfar.jpg',
+    orientation: 'landscape',
+    name: {
+      ar: 'سيد الاستغفار',
+      fr: 'Dhikr : Sayyid al-istighfar',
+      en: 'Dhikr: Sayyid al-istighfar',
+    },
+    text: 'سيد الاستغفار اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ رواه البخاري',
+    keywords: 'dhikr istighfar sayyid bukhari wabil',
+  },
+  {
+    id: 'dhikr-bismillah',
+    image: 'ayat/dhikr_bismillah.jpg',
+    orientation: 'landscape',
+    name: {
+      ar: 'بسم الله الذي لا يضر مع اسمه شيء',
+      fr: 'Dhikr : Bismillah alladhi la yadurru ma‘a ismihi shay’',
+      en: 'Dhikr: Bismillah alladhi la yadurru ma‘a ismihi shay’',
+    },
+    text: 'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ رواه أبو داود والترمذي',
+    keywords: 'dhikr bismillah sabah masa abu dawud tirmidhi wabil',
+  },
+  {
+    id: 'dhikr-hawqala',
+    image: 'ayat/dhikr_hawqala.jpg',
+    orientation: 'landscape',
+    name: {
+      ar: 'لا حول ولا قوة إلا بالله',
+      fr: 'Dhikr : La hawla wa la quwwata illa billah',
+      en: 'Dhikr: La hawla wa la quwwata illa billah',
+    },
+    text: 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ متفق عليه',
+    keywords: 'dhikr hawqala bukhari muslim wabil',
+  },
+];
+
 // The product shown large on the home section.
 export const FEATURED_ID = 'fussilat-53';

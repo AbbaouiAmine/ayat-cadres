@@ -25,6 +25,9 @@ export default function Header({ t, lang, onLang }) {
         <a className="nav" href="#hadith">
           {t.hadithNav}
         </a>
+        <a className="nav" href="#adhkar">
+          {t.adhkarNav}
+        </a>
         <a className="wa top" href="#collection" aria-label={t.buy}>
           <BagIcon />
           <span>{t.buy}</span>

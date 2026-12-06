@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import pkg from './package.json' with { type: 'json' };
-import { HADITHS, PRODUCTS } from './src/products.js';
+import { ADHKAR, HADITHS, PRODUCTS } from './src/products.js';
 import { SITE_URL } from './src/config.js';
 import { TEXTS } from './src/i18n.js';
 
@@ -22,7 +22,7 @@ function sharePages() {
     name: 'share-pages',
     apply: 'build',
     generateBundle() {
-      for (const p of [...PRODUCTS, ...HADITHS]) {
+      for (const p of [...PRODUCTS, ...HADITHS, ...ADHKAR]) {
         const page = `${SITE_URL}p/${p.id}/`;
         const image = `${SITE_URL}${p.image}?v=${BUILD_ID}`;
         const [w, h] = p.orientation === 'portrait' ? [990, 1400] : [1400, 990];

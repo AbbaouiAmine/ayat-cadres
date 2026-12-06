@@ -25,6 +25,11 @@ export function totalPrice(n) {
 // Public address of the site, ending with '/'. Used for the share links and their previews.
 export const SITE_URL = 'https://www.amineabbaoui.tech/ayat-cadres/';
 
+// Collection layout: cards per page on a computer or tablet (2 rows of 3), and cards added
+// by each "show more" on a phone.
+export const PAGE_SIZE = 6;
+export const PHONE_STEP = 4;
+
 // Language shown on the first visit (the visitor's choice is then remembered).
 export const DEFAULT_LANG = 'ar';
 

@@ -227,3 +227,16 @@ button.wa { font: inherit; font-weight: 600; cursor: pointer; }
 .lb-actions { display: flex; align-items: center; gap: 10px; }
 .lb-actions .share-btn { width: 44px; height: 44px; }
 .lb-actions .share-menu { left: 0; right: auto; }
+
+/* Collection pages (computer, tablet) and "show more" (phone) */
+.pager { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: clamp(28px, 4vw, 44px); direction: ltr; }
+.pager button { min-width: 44px; height: 44px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); font: 600 15px Inter, system-ui, sans-serif; cursor: pointer; }
+.pager button:hover:not(:disabled) { border-color: var(--ink); }
+.pager button[aria-current=page] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.pager button:disabled { opacity: .35; cursor: default; }
+.pager button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.pager .arrow { font-size: 22px; line-height: 1; }
+.pager .gap { color: var(--mute); padding: 0 4px; }
+.more { display: flex; justify-content: center; margin-top: 28px; }
+.more .wa { min-width: 220px; justify-content: center; }
+.more small { font-weight: 500; opacity: .7; }

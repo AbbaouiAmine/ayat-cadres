@@ -36,10 +36,12 @@ export default function App() {
   const [order, setOrder] = useState(null); // { product } or { custom: true } while the form is open
   const closeOrder = useCallback(() => setOrder(null), []);
   const [shared, setShared] = useState(sharedProduct);
+  // the frame whose card the collections should bring into view: { id } (a new object each time)
+  const [focus, setFocus] = useState(null);
   const closeShared = useCallback(() => {
+    // leave the visitor on the card of the shared frame, and drop ?p= from the address
     setShared((p) => {
-      // leave the visitor on the card of the shared frame, and drop ?p= from the address
-      if (p) setTimeout(() => document.getElementById(`f-${p.id}`)?.scrollIntoView({ block: 'center' }), 0);
+      if (p) setFocus({ id: p.id });
       return null;
     });
     const params = new URLSearchParams(window.location.search);
@@ -73,6 +75,7 @@ export default function App() {
           text={t.collectionText}
           custom
           search
+          focus={focus}
           t={t}
           lang={lang}
           onOrder={setOrder}
@@ -82,6 +85,7 @@ export default function App() {
           items={HADITHS}
           title={t.hadithTitle}
           text={t.hadithText}
+          focus={focus}
           t={t}
           lang={lang}
           onOrder={setOrder}

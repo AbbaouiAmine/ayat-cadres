@@ -69,7 +69,7 @@ section { padding-block: clamp(40px, 6vw, 80px); border-top: 1px solid var(--lin
 @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .grid { grid-template-columns: minmax(0, 1fr); } }
 .card { border: 1px solid var(--line); display: flex; flex-direction: column; }
-.card .wall { aspect-ratio: 1 / 1; padding: 28px; position: relative; }
+.card .wall { aspect-ratio: 1 / 1; padding: 28px; }
 .card .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .card h3 { margin: 0; font-size: 18px; }
 .card h3.ayah-name { font: 700 22px "Aref Ruqaa", serif; direction: rtl; text-align: start; }
@@ -94,7 +94,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: 
 button.frame { display: block; border: 0; margin: 0; font: inherit; cursor: zoom-in; position: relative; transition: transform .25s ease, box-shadow .25s ease; }
 button.frame:hover { transform: translateY(-3px); box-shadow: 0 4px 6px rgba(0, 0, 0, .18), 0 30px 50px rgba(0, 0, 0, .2); }
 button.frame:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-.zoom-badge { position: absolute; right: 10px; bottom: 10px; width: 34px; height: 34px; border-radius: 50%; background: rgba(255, 255, 255, .92); color: var(--ink); display: grid; place-items: center; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); opacity: .9; transition: opacity .2s; }
+.zoom-badge { position: absolute; inset-inline-end: 10px; bottom: 10px; width: 34px; height: 34px; border-radius: 50%; background: rgba(255, 255, 255, .92); color: var(--ink); display: grid; place-items: center; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); opacity: .9; transition: opacity .2s; }
 .zoom-badge svg { width: 18px; height: 18px; }
 button.frame:hover .zoom-badge { opacity: 1; }
 
@@ -186,10 +186,13 @@ button.wa { font: inherit; font-weight: 600; cursor: pointer; }
 .bill .sum dt { color: var(--ink); font-weight: 600; }
 .bill .sum dd { font: 700 24px "Space Grotesk", sans-serif; }
 
-/* price badge: a round tag in the bottom-left corner of each card, old price crossed out */
-.tag { position: absolute; left: 12px; bottom: 12px; width: 74px; height: 74px; border-radius: 50%; background: #b3261e; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; box-shadow: 0 4px 12px rgba(0,0,0,.18); pointer-events: none; font-family: system-ui, sans-serif; }
+/* bottom row of a card: the round price badge on the far left, the order button next to it */
+.card .buy { margin-top: auto; display: flex; align-items: center; gap: 14px; direction: ltr; }
+.card .buy .wa { margin: 0; align-self: center; }
+[dir="rtl"] .card .buy .wa { direction: rtl; }
+/* price badge: old price crossed out above the current one */
+.tag { flex: none; width: 74px; height: 74px; border-radius: 50%; background: #b3261e; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; box-shadow: 0 4px 12px rgba(0,0,0,.18); pointer-events: none; font-family: system-ui, sans-serif; }
 .tag s { font-size: 13px; opacity: .8; text-decoration-thickness: 2px; }
 .tag b { font-size: 24px; font-weight: 800; margin: 2px 0 1px; }
 .tag small { font-size: 11px; font-weight: 600; }
-.custom .tag { background: #fff; color: var(--ink); }
-@media (max-width: 620px) { .tag { width: 64px; height: 64px; left: 8px; bottom: 8px; } .tag b { font-size: 20px; } }
+@media (max-width: 620px) { .tag { width: 64px; height: 64px; } .tag b { font-size: 20px; } }

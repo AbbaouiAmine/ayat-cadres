@@ -6,7 +6,7 @@ import { OLD_PRICE, PRICES } from '../config.js';
 import Frame from './Frame.jsx';
 import OrderButton from './OrderButton.jsx';
 
-/** Round badge in the bottom-left corner: the old price crossed out above the current one. */
+/** Round price badge, at the bottom left of the card text, next to the order button: the old price crossed out above the current one. */
 function PriceTag({ t }) {
   return (
     <span className="tag" dir="ltr">
@@ -24,12 +24,14 @@ function ProductCard({ product, t, lang, onOrder }) {
     <article className="card">
       <div className="wall">
         <Frame product={product} lang={lang} t={t} onOrder={onOrder} />
-        <PriceTag t={t} />
       </div>
       <div className="body">
         <h3 className="ayah-name">{product.name.ar}</h3>
         <div className="meta">{meta}</div>
-        <OrderButton label={t.buy} onClick={() => onOrder({ product })} />
+        <div className="buy">
+          <PriceTag t={t} />
+          <OrderButton label={t.buy} onClick={() => onOrder({ product })} />
+        </div>
       </div>
     </article>
   );
@@ -96,11 +98,13 @@ export default function Collection({ t, lang, onOrder }) {
                 </span>
                 {t.customTitle}
               </p>
-              <PriceTag t={t} />
             </div>
             <div className="body">
               <h3>{t.customName}</h3>
-              <OrderButton label={t.customButton} onClick={() => onOrder({ custom: true })} ghost />
+              <div className="buy">
+                <PriceTag t={t} />
+                <OrderButton label={t.customButton} onClick={() => onOrder({ custom: true })} ghost />
+              </div>
             </div>
           </article>
         </div>

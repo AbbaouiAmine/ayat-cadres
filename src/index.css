@@ -195,3 +195,10 @@ button.wa { font: inherit; font-weight: 600; cursor: pointer; }
 .tag s { font-size: 10px; opacity: .8; text-decoration-thickness: 1.5px; }
 .tag b { font-size: 17px; font-weight: 800; margin: 1px 0; }
 .tag small { font-size: 9px; font-weight: 600; }
+
+/* header link to the hadith collection (hidden on phones, where the bar is full) */
+.bar .nav { color: var(--ink); font-weight: 600; text-decoration: none; font-size: 15px; }
+.bar .nav:hover { text-decoration: underline; }
+@media (max-width: 620px) { .bar .nav { display: none; } }
+#hadith { border-top: 1px solid var(--line); }
+#hadith h3.ayah-name { font: 700 18px/1.5 "IBM Plex Sans Arabic", sans-serif; }

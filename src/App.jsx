@@ -6,6 +6,7 @@ import Hero from './components/Hero.jsx';
 import Collection from './components/Collection.jsx';
 import Steps from './components/Steps.jsx';
 import OrderForm from './components/OrderForm.jsx';
+import { HADITHS, PRODUCTS } from './products.js';
 
 const STORAGE_KEY = 'lang';
 
@@ -46,7 +47,26 @@ export default function App() {
       <Header t={t} lang={lang} onLang={setLang} />
       <main>
         <Hero t={t} lang={lang} onOrder={setOrder} />
-        <Collection t={t} lang={lang} onOrder={setOrder} />
+        <Collection
+          id="collection"
+          items={PRODUCTS}
+          title={t.collectionTitle}
+          text={t.collectionText}
+          custom
+          search
+          t={t}
+          lang={lang}
+          onOrder={setOrder}
+        />
+        <Collection
+          id="hadith"
+          items={HADITHS}
+          title={t.hadithTitle}
+          text={t.hadithText}
+          t={t}
+          lang={lang}
+          onOrder={setOrder}
+        />
         <Steps t={t} />
       </main>
       <footer>

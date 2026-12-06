@@ -22,6 +22,9 @@ export default function Header({ t, lang, onLang }) {
             </button>
           ))}
         </div>
+        <a className="nav" href="#hadith">
+          {t.hadithNav}
+        </a>
         <a className="wa top" href="#collection" aria-label={t.buy}>
           <BagIcon />
           <span>{t.buy}</span>

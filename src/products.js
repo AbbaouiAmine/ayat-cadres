@@ -198,6 +198,118 @@ export const PRODUCTS = [
     },
     text: 'قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا إِنَّهُ هُوَ الْغَفُورُ الرَّحِيمُ',
   },
+  {
+    id: 'at-tawba-38',
+    image: 'ayat/tawba38.jpg',
+    orientation: 'landscape',
+    name: {
+      ar: 'سورة التوبة · ٣٨',
+      fr: 'Sourate at-Tawba, verset 38',
+      en: 'Surah At-Tawba, verse 38',
+    },
+    text: 'يَا أَيُّهَا الَّذِينَ آمَنُوا مَا لَكُمْ إِذَا قِيلَ لَكُمُ انفِرُوا فِي سَبِيلِ اللَّهِ اثَّاقَلْتُمْ إِلَى الْأَرْضِ أَرَضِيتُم بِالْحَيَاةِ الدُّنْيَا مِنَ الْآخِرَةِ فَمَا مَتَاعُ الْحَيَاةِ الدُّنْيَا فِي الْآخِرَةِ إِلَّا قَلِيلٌ',
+    keywords: 'tawba tawbah bara',
+  },
+  {
+    id: 'at-tawba-40',
+    image: 'ayat/tawba40.jpg',
+    orientation: 'portrait',
+    name: {
+      ar: 'سورة التوبة · ٤٠',
+      fr: 'Sourate at-Tawba, verset 40',
+      en: 'Surah At-Tawba, verse 40',
+    },
+    text: 'إِلَّا تَنصُرُوهُ فَقَدْ نَصَرَهُ اللَّهُ إِذْ أَخْرَجَهُ الَّذِينَ كَفَرُوا ثَانِيَ اثْنَيْنِ إِذْ هُمَا فِي الْغَارِ إِذْ يَقُولُ لِصَاحِبِهِ لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا فَأَنزَلَ اللَّهُ سَكِينَتَهُ عَلَيْهِ وَأَيَّدَهُ بِجُنُودٍ لَّمْ تَرَوْهَا وَجَعَلَ كَلِمَةَ الَّذِينَ كَفَرُوا السُّفْلَىٰ وَكَلِمَةُ اللَّهِ هِيَ الْعُلْيَا وَاللَّهُ عَزِيزٌ حَكِيمٌ',
+    keywords: 'tawba tawbah bara ghar',
+  },
+  {
+    id: 'at-tawba-51',
+    image: 'ayat/tawba51.jpg',
+    orientation: 'landscape',
+    name: {
+      ar: 'سورة التوبة · ٥١',
+      fr: 'Sourate at-Tawba, verset 51',
+      en: 'Surah At-Tawba, verse 51',
+    },
+    text: 'قُل لَّن يُصِيبَنَا إِلَّا مَا كَتَبَ اللَّهُ لَنَا هُوَ مَوْلَانَا وَعَلَى اللَّهِ فَلْيَتَوَكَّلِ الْمُؤْمِنُونَ',
+    keywords: 'tawba tawbah bara',
+  },
+  {
+    id: 'at-tawba-59',
+    image: 'ayat/tawba59.jpg',
+    orientation: 'landscape',
+    name: {
+      ar: 'سورة التوبة · ٥٩',
+      fr: 'Sourate at-Tawba, verset 59',
+      en: 'Surah At-Tawba, verse 59',
+    },
+    text: 'وَلَوْ أَنَّهُمْ رَضُوا مَا آتَاهُمُ اللَّهُ وَرَسُولُهُ وَقَالُوا حَسْبُنَا اللَّهُ سَيُؤْتِينَا اللَّهُ مِن فَضْلِهِ وَرَسُولُهُ إِنَّا إِلَى اللَّهِ رَاغِبُونَ',
+    keywords: 'tawba tawbah bara',
+  },
+  {
+    id: 'at-tawba-71',
+    image: 'ayat/tawba71.jpg',
+    orientation: 'landscape',
+    name: {
+      ar: 'سورة التوبة · ٧١',
+      fr: 'Sourate at-Tawba, verset 71',
+      en: 'Surah At-Tawba, verse 71',
+    },
+    text: 'وَالْمُؤْمِنُونَ وَالْمُؤْمِنَاتُ بَعْضُهُمْ أَوْلِيَاءُ بَعْضٍ يَأْمُرُونَ بِالْمَعْرُوفِ وَيَنْهَوْنَ عَنِ الْمُنكَرِ وَيُقِيمُونَ الصَّلَاةَ وَيُؤْتُونَ الزَّكَاةَ وَيُطِيعُونَ اللَّهَ وَرَسُولَهُ أُولَٰئِكَ سَيَرْحَمُهُمُ اللَّهُ إِنَّ اللَّهَ عَزِيزٌ حَكِيمٌ',
+    keywords: 'tawba tawbah bara',
+  },
+];
+
+// Hadith prints: same shape and price as the ayat, shown in their own collection.
+export const HADITHS = [
+  {
+    id: 'hadith-niyyat',
+    image: 'ayat/hadith_niyyat.jpg',
+    orientation: 'landscape',
+    name: {
+      ar: 'إنما الأعمال بالنيات',
+      fr: 'Hadith : les actes ne valent que par les intentions',
+      en: 'Hadith: actions are judged by intentions',
+    },
+    text: 'إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى رواه البخاري ومسلم',
+    keywords: 'hadith niyya intention bukhari muslim',
+  },
+  {
+    id: 'hadith-khayr',
+    image: 'ayat/hadith_khayr.jpg',
+    orientation: 'landscape',
+    name: {
+      ar: 'فليقل خيرا أو ليصمت',
+      fr: 'Hadith : qu’il dise du bien ou qu’il se taise',
+      en: 'Hadith: speak good or remain silent',
+    },
+    text: 'مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ متفق عليه',
+    keywords: 'hadith bukhari muslim',
+  },
+  {
+    id: 'hadith-kalima',
+    image: 'ayat/hadith_kalima.jpg',
+    orientation: 'landscape',
+    name: {
+      ar: 'الكلمة الطيبة صدقة',
+      fr: 'Hadith : la bonne parole est une aumône',
+      en: 'Hadith: a good word is charity',
+    },
+    text: 'الْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ متفق عليه',
+    keywords: 'hadith sadaqa bukhari muslim',
+  },
+  {
+    id: 'hadith-akhih',
+    image: 'ayat/hadith_akhih.jpg',
+    orientation: 'landscape',
+    name: {
+      ar: 'حتى يحب لأخيه ما يحب لنفسه',
+      fr: 'Hadith : aimer pour son frère ce qu’on aime pour soi',
+      en: 'Hadith: love for your brother what you love for yourself',
+    },
+    text: 'لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ متفق عليه',
+    keywords: 'hadith bukhari muslim',
+  },
 ];
 
 // The product shown large on the home section.

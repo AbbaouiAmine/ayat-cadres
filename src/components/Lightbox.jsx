@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import OrderButton from './OrderButton.jsx';
+import LoadingImage from './LoadingImage.jsx';
+import ShareButton from './ShareButton.jsx';
 
 const ZOOM = 2.5;
 
@@ -13,8 +15,19 @@ export default function Lightbox({ product, lang, t, onClose, onOrder }) {
   const [lens, setLens] = useState(null); // {x, y, w}: pointer position and stage width, in px
   const closeRef = useRef(null);
   const base = import.meta.env.BASE_URL;
-  const [src, setSrc] = useState(`${base}${product.image.replace('ayat/', 'ayat/large/')}?v=${__BUILD_ID__}`);
-  const fallback = () => setSrc(`${base}${product.image}?v=${__BUILD_ID__}`);
+  const small = `${base}${product.image}?v=${__BUILD_ID__}`;
+  const large = `${base}${product.image.replace('ayat/', 'ayat/large/')}?v=${__BUILD_ID__}`;
+  // the small print (usually already loaded by the card) shows first; the large one, for the zoom,
+  // replaces it once it has fully arrived, so the view never shows a half-loaded picture
+  const [src, setSrc] = useState(small);
+  useEffect(() => {
+    const img = new Image();
+    img.onload = () => setSrc(large);
+    img.src = large;
+    return () => {
+      img.onload = null;
+    };
+  }, [large]);
 
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose();
@@ -40,7 +53,13 @@ export default function Lightbox({ product, lang, t, onClose, onOrder }) {
   const framed = (style) => (
     <div className={`lb-frame ${product.orientation}`} style={style}>
       <div className="lb-view">
-        <img src={src} alt={style ? '' : product.name[lang]} onError={fallback} draggable="false" />
+        <LoadingImage
+          src={src}
+          orientation={product.orientation}
+          label={style ? null : t.loading}
+          alt={style ? '' : product.name[lang]}
+          draggable="false"
+        />
       </div>
     </div>
   );
@@ -79,9 +98,10 @@ export default function Lightbox({ product, lang, t, onClose, onOrder }) {
         <span className="lb-name">{product.name.ar}</span>
         <span>{t.zoomHint}</span>
       </p>
-      {onOrder && (
-        // order straight from the enlarged view: the zoom closes and the form opens for this frame
-        <div onClick={(e) => e.stopPropagation()}>
+      <div className="lb-actions" onClick={(e) => e.stopPropagation()}>
+        <ShareButton product={product} t={t} lang={lang} />
+        {onOrder && (
+          // order straight from the enlarged view: the zoom closes and the form opens for this frame
           <OrderButton
             label={t.order}
             onClick={() => {
@@ -89,8 +109,8 @@ export default function Lightbox({ product, lang, t, onClose, onOrder }) {
               onOrder({ product });
             }}
           />
-        </div>
-      )}
+        )}
+      </div>
     </div>,
     document.body,
   );

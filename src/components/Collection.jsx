@@ -4,6 +4,7 @@ import { withPrices } from '../price.js';
 import { OLD_PRICE, PRICES } from '../config.js';
 import Frame from './Frame.jsx';
 import OrderButton from './OrderButton.jsx';
+import ShareButton from './ShareButton.jsx';
 
 /** Round price badge, at the bottom left of the card text, next to the order button: the old price crossed out above the current one. */
 function PriceTag({ t }) {
@@ -20,7 +21,7 @@ function ProductCard({ product, t, lang, onOrder }) {
   const format = t[product.orientation];
   const meta = lang === 'ar' ? format : `${product.name[lang]} · ${format}`;
   return (
-    <article className="card">
+    <article className="card" id={`f-${product.id}`}>
       <div className="wall">
         <Frame product={product} lang={lang} t={t} onOrder={onOrder} />
       </div>
@@ -29,7 +30,10 @@ function ProductCard({ product, t, lang, onOrder }) {
         <div className="meta">{meta}</div>
         <div className="buy">
           <PriceTag t={t} />
-          <OrderButton label={t.buy} onClick={() => onOrder({ product })} />
+          <div className="acts">
+            <ShareButton product={product} t={t} lang={lang} />
+            <OrderButton label={t.buy} onClick={() => onOrder({ product })} />
+          </div>
         </div>
       </div>
     </article>

@@ -6,6 +6,7 @@ import Hero from './components/Hero.jsx';
 import Collection from './components/Collection.jsx';
 import Steps from './components/Steps.jsx';
 import OrderForm from './components/OrderForm.jsx';
+import Lightbox from './components/Lightbox.jsx';
 import { HADITHS, PRODUCTS } from './products.js';
 
 const STORAGE_KEY = 'lang';
@@ -23,11 +24,29 @@ function initialLang() {
   return DEFAULT_LANG;
 }
 
+/** The frame named in a shared link (?p=<id>), shown enlarged when the site opens. */
+function sharedProduct() {
+  const id = new URLSearchParams(window.location.search).get('p');
+  return (id && [...PRODUCTS, ...HADITHS].find((p) => p.id === id)) || null;
+}
+
 export default function App() {
   const [lang, setLang] = useState(initialLang);
   const t = TEXTS[lang];
   const [order, setOrder] = useState(null); // { product } or { custom: true } while the form is open
   const closeOrder = useCallback(() => setOrder(null), []);
+  const [shared, setShared] = useState(sharedProduct);
+  const closeShared = useCallback(() => {
+    setShared((p) => {
+      // leave the visitor on the card of the shared frame, and drop ?p= from the address
+      if (p) setTimeout(() => document.getElementById(`f-${p.id}`)?.scrollIntoView({ block: 'center' }), 0);
+      return null;
+    });
+    const params = new URLSearchParams(window.location.search);
+    params.delete('p');
+    const query = params.toString();
+    window.history.replaceState(null, '', `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`);
+  }, []);
 
   useEffect(() => {
     const { dir } = LANGUAGES.find((l) => l.code === lang);
@@ -80,6 +99,7 @@ export default function App() {
           </span>
         </div>
       </footer>
+      {shared && <Lightbox product={shared} lang={lang} t={t} onClose={closeShared} onOrder={setOrder} />}
       {order && <OrderForm order={order} t={t} lang={lang} onClose={closeOrder} />}
     </>
   );

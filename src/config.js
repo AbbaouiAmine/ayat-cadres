@@ -22,8 +22,15 @@ export function totalPrice(n) {
   return n <= top ? PRICES[n] : PRICES[top] + (n - top) * EXTRA_FRAME;
 }
 
+// Public address of the site, ending with '/'. Used for the share links and their previews.
+export const SITE_URL = 'https://www.amineabbaoui.tech/ayat-cadres/';
+
 // Language shown on the first visit (the visitor's choice is then remembered).
 export const DEFAULT_LANG = 'ar';
 
 export const whatsappLink = (text) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+
+/** Link to share a frame: a small page that shows its image as preview, then opens the site on it. */
+export const shareLink = (product, lang) =>
+  `${SITE_URL}p/${product.id}/${lang && lang !== DEFAULT_LANG ? `?lang=${lang}` : ''}`;

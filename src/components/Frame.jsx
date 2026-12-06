@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import Lightbox from './Lightbox.jsx';
+import LoadingImage from './LoadingImage.jsx';
 
 /** A print shown in a black frame; clicking it opens the zoomable view. */
 export default function Frame({ product, lang, t, onOrder }) {
@@ -13,7 +14,13 @@ export default function Frame({ product, lang, t, onOrder }) {
         onClick={() => setOpen(true)}
         aria-label={`${t.enlarge} : ${product.name[lang]}`}
       >
-        <img src={`${import.meta.env.BASE_URL}${product.image}?v=${__BUILD_ID__}`} alt="" loading="lazy" />
+        <LoadingImage
+          src={`${import.meta.env.BASE_URL}${product.image}?v=${__BUILD_ID__}`}
+          orientation={product.orientation}
+          label={t.loading}
+          alt=""
+          loading="lazy"
+        />
         <span className="zoom-badge" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             <circle cx="11" cy="11" r="7" />

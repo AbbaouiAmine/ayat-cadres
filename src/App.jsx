@@ -7,7 +7,7 @@ import Collection from './components/Collection.jsx';
 import Steps from './components/Steps.jsx';
 import OrderForm from './components/OrderForm.jsx';
 import Lightbox from './components/Lightbox.jsx';
-import { HADITHS, PRODUCTS } from './products.js';
+import { ADHKAR, HADITHS, PRODUCTS } from './products.js';
 
 const STORAGE_KEY = 'lang';
 
@@ -27,7 +27,7 @@ function initialLang() {
 /** The frame named in a shared link (?p=<id>), shown enlarged when the site opens. */
 function sharedProduct() {
   const id = new URLSearchParams(window.location.search).get('p');
-  return (id && [...PRODUCTS, ...HADITHS].find((p) => p.id === id)) || null;
+  return (id && [...PRODUCTS, ...HADITHS, ...ADHKAR].find((p) => p.id === id)) || null;
 }
 
 export default function App() {
@@ -85,6 +85,16 @@ export default function App() {
           items={HADITHS}
           title={t.hadithTitle}
           text={t.hadithText}
+          focus={focus}
+          t={t}
+          lang={lang}
+          onOrder={setOrder}
+        />
+        <Collection
+          id="adhkar"
+          items={ADHKAR}
+          title={t.adhkarTitle}
+          text={t.adhkarText}
           focus={focus}
           t={t}
           lang={lang}

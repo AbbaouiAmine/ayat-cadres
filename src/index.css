@@ -196,7 +196,7 @@ button.wa { font: inherit; font-weight: 600; cursor: pointer; }
 /* header link to the hadith collection (hidden on phones, where the bar is full) */
 .bar .nav { color: var(--ink); font-weight: 600; text-decoration: none; font-size: 15px; }
 .bar .nav:hover { text-decoration: underline; }
-@media (max-width: 620px) { .bar .nav { display: none; } }
+@media (max-width: 860px) { .bar .nav { display: none; } }
 #hadith { border-top: 1px solid var(--line); }
 #hadith h3.ayah-name { font: 700 18px/1.5 "IBM Plex Sans Arabic", sans-serif; }
 
@@ -240,3 +240,22 @@ button.wa { font: inherit; font-weight: 600; cursor: pointer; }
 .more { display: flex; justify-content: center; margin-top: 28px; }
 .more .wa { min-width: 220px; justify-content: center; }
 .more small { font-weight: 500; opacity: .7; }
+
+/* Accessories: their section, and the list in the order form */
+.acc .wall { padding: 20px; }
+.acc .wall svg { width: 100%; max-width: 300px; height: auto; }
+.acc .body { gap: 8px; }
+.acc .buy { padding-top: 8px; }
+.acc-next { margin: 28px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; font-weight: 600; }
+.acc-next:empty { display: none; }
+.extras { border: 1.5px solid #cfcfcf; border-radius: 10px; overflow: hidden; }
+.extras > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 12px; font-size: 15px; }
+.extras > div + div { border-top: 1px solid var(--line); }
+.extras > .on { background: var(--wall); font-weight: 600; }
+.extras small { color: var(--mute); font-weight: 400; font-size: 13px; white-space: nowrap; margin-inline-start: 6px; }
+.step-n { display: flex; align-items: center; flex: none; direction: ltr; }
+.step-n b { min-width: 26px; text-align: center; }
+.step-n button { width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; font: 600 20px/1 Inter, sans-serif; color: var(--ink); cursor: pointer; }
+.step-n button:hover:not(:disabled) { background: var(--line); }
+.step-n button:disabled { opacity: .25; cursor: default; }
+.step-n button:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }

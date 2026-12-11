@@ -25,6 +25,10 @@ npm run dev
 2. Mettre la version haute définition (environ 2800 px de large) dans `public/ayat/large/`, sous le même nom ; c'est elle que montre la loupe.
 3. Ajouter une entrée dans `src/products.js` : `id`, `image`, `orientation` (`landscape` ou `portrait`), le nom dans les trois langues, `text` (le texte arabe de l'ayah) et, si besoin, `keywords` (autres orthographes, par exemple « yassine yasin »). La recherche utilise le nom, le texte et les mots-clés.
 
+## Accessoires
+
+Les accessoires (section à part, vendus en option avec un cadre) sont dans `src/accessories.js` : prix, nom et description dans les trois langues. Les dessins sont dans `src/components/Accessories.jsx`.
+
 ## Publier sur GitHub Pages
 
 Une fois le dépôt GitHub lié (`git remote add origin ...`) :

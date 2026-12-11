@@ -4,6 +4,7 @@ import { LANGUAGES, TEXTS } from './i18n.js';
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
 import Collection from './components/Collection.jsx';
+import Accessories from './components/Accessories.jsx';
 import Steps from './components/Steps.jsx';
 import OrderForm from './components/OrderForm.jsx';
 import Lightbox from './components/Lightbox.jsx';
@@ -34,6 +35,8 @@ export default function App() {
   const [lang, setLang] = useState(initialLang);
   const t = TEXTS[lang];
   const [order, setOrder] = useState(null); // { product } or { custom: true } while the form is open
+  // accessories added to the order: { <id>: quantity }
+  const [extras, setExtras] = useState({});
   const closeOrder = useCallback(() => setOrder(null), []);
   const [shared, setShared] = useState(sharedProduct);
   // the frame whose card the collections should bring into view: { id } (a new object each time)
@@ -100,6 +103,7 @@ export default function App() {
           lang={lang}
           onOrder={setOrder}
         />
+        <Accessories t={t} lang={lang} extras={extras} onExtras={setExtras} />
         <Steps t={t} />
       </main>
       <footer>
@@ -114,7 +118,7 @@ export default function App() {
         </div>
       </footer>
       {shared && <Lightbox product={shared} lang={lang} t={t} onClose={closeShared} onOrder={setOrder} />}
-      {order && <OrderForm order={order} t={t} lang={lang} onClose={closeOrder} />}
+      {order && <OrderForm order={order} extras={extras} onExtras={setExtras} t={t} lang={lang} onClose={closeOrder} />}
     </>
   );
 }

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { ACCESSORIES, chosen, extrasTotal } from '../accessories.js';
 import { DELIVERY_VALUE, MAX_QUANTITY, totalPrice, whatsappLink } from '../config.js';
 
 const SAVED = 'order-contact';
@@ -30,14 +31,17 @@ function loadContact() {
 /**
  * Order form in a dialog. On submit, WhatsApp opens on the shop's number
  * with the whole order written, ready to send.
+ * extras: the accessories added, { <id>: quantity }.
  * order: { product } for a frame of the collection, or { custom: true } for another ayah.
  */
-export default function OrderForm({ order, t, lang, onClose }) {
+export default function OrderForm({ order, extras, onExtras, t, lang, onClose }) {
   const [values, setValues] = useState(() => ({ fullName: '', phone: '', address: '', ayah: '', ...loadContact() }));
   const [errors, setErrors] = useState({});
   const [sentLink, setSentLink] = useState(null);
   const [quantity, setQuantity] = useState(1);
-  const total = `${totalPrice(quantity)} ${t.currency}`;
+  const framesPrice = `${totalPrice(quantity)} ${t.currency}`;
+  const total = `${totalPrice(quantity) + extrasTotal(extras)} ${t.currency}`;
+  const setExtra = (id, n) => onExtras((e) => ({ ...e, [id]: Math.min(MAX_QUANTITY, Math.max(0, n)) }));
   const firstRef = useRef(null);
   const { product, custom } = order;
   const format = product && t[product.orientation];
@@ -87,6 +91,7 @@ export default function OrderForm({ order, t, lang, onClose }) {
       `• ${t.fItem}: ${item}`,
       ...(custom ? [`• ${t.fAyah}: ${values.ayah.trim()}`] : []),
       `• ${t.fQuantity}: ${quantity}`,
+      ...chosen(extras).map(({ accessory: a, n }) => `• ${t.accOne}: ${a.name[lang]} × ${n} (${a.price * n} ${t.currency})`),
       `• ${t.fTotal}: ${total} (${t.freeDelivery} · ${t.cod})`,
       `• ${t.fFullName}: ${fullName.trim()}`,
       `• ${t.fPhone}: ${pretty(phone)}`,
@@ -95,6 +100,7 @@ export default function OrderForm({ order, t, lang, onClose }) {
     const link = whatsappLink(lines.join('\n'));
     window.open(link, '_blank', 'noopener');
     setSentLink(link);
+    onExtras({});
   };
 
   const field = (k, label, props = {}) => (
@@ -153,6 +159,30 @@ export default function OrderForm({ order, t, lang, onClose }) {
               </div>
               {quantity > 1 && <span className="hint">{t.fQuantityHint}</span>}
             </div>
+            <div className="f">
+              <span className="lbl">{t.accForm}</span>
+              <div className="extras">
+                {ACCESSORIES.map((a) => {
+                  const n = extras[a.id] || 0;
+                  return (
+                    <div key={a.id} className={n ? 'on' : undefined}>
+                      <span>
+                        {a.name[lang]} <small>{a.price} {t.currency}</small>
+                      </span>
+                      <span className="step-n" role="group" aria-label={a.name[lang]}>
+                        <button type="button" onClick={() => setExtra(a.id, n - 1)} disabled={!n} aria-label={t.accLess}>
+                          −
+                        </button>
+                        <b aria-live="polite">{n}</b>
+                        <button type="button" onClick={() => setExtra(a.id, n + 1)} disabled={n === MAX_QUANTITY} aria-label={t.accMore}>
+                          +
+                        </button>
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
             {field('fullName', t.fFullName, { autoComplete: 'name', ref: custom ? undefined : firstRef })}
             {field('phone', t.fPhone, { type: 'tel', inputMode: 'tel', autoComplete: 'tel', dir: 'ltr', placeholder: '06 12 34 56 78' })}
             {field('address', t.fAddress, { rows: 3, autoComplete: 'street-address', placeholder: t.fAddressHint })}
@@ -162,8 +192,18 @@ export default function OrderForm({ order, t, lang, onClose }) {
                 <dt>
                   {t.fFrames} × {quantity}
                 </dt>
-                <dd>{total}</dd>
+                <dd>{framesPrice}</dd>
               </div>
+              {chosen(extras).map(({ accessory: a, n }) => (
+                <div key={a.id}>
+                  <dt>
+                    {a.name[lang]} × {n}
+                  </dt>
+                  <dd>
+                    {a.price * n} {t.currency}
+                  </dd>
+                </div>
+              ))}
               <div>
                 <dt>{t.fDelivery}</dt>
                 <dd>

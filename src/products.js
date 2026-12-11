@@ -29,6 +29,18 @@ export const PRODUCTS = [
     keywords: 'kursi korsi koursi',
   },
   {
+    id: 'an-nur-35',
+    image: 'ayat/nur35.jpg',
+    orientation: 'landscape',
+    name: {
+      ar: 'آية النور · النور ٣٥',
+      fr: 'Verset de la Lumière, an-Nur 35',
+      en: 'The Verse of Light, An-Nur 35',
+    },
+    text: 'اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ مَثَلُ نُورِهِ كَمِشْكَاةٍ فِيهَا مِصْبَاحٌ الْمِصْبَاحُ فِي زُجَاجَةٍ الزُّجَاجَةُ كَأَنَّهَا كَوْكَبٌ دُرِّيٌّ يُوقَدُ مِن شَجَرَةٍ مُّبَارَكَةٍ زَيْتُونَةٍ لَّا شَرْقِيَّةٍ وَلَا غَرْبِيَّةٍ يَكَادُ زَيْتُهَا يُضِيءُ وَلَوْ لَمْ تَمْسَسْهُ نَارٌ نُّورٌ عَلَىٰ نُورٍ يَهْدِي اللَّهُ لِنُورِهِ مَن يَشَاءُ وَيَضْرِبُ اللَّهُ الْأَمْثَالَ لِلنَّاسِ وَاللَّهُ بِكُلِّ شَيْءٍ عَلِيمٌ',
+    keywords: 'nur nour noor سورة النور lumiere light',
+  },
+  {
     id: 'fussilat-53',
     image: 'ayat/fussilat53.jpg',
     orientation: 'landscape',

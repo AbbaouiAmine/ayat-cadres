@@ -259,3 +259,13 @@ button.wa { font: inherit; font-weight: 600; cursor: pointer; }
 .step-n button:hover:not(:disabled) { background: var(--line); }
 .step-n button:disabled { opacity: .25; cursor: default; }
 .step-n button:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+
+/* A4 / A3 choice on the cards of the long texts */
+.sizes { display: inline-flex; gap: 6px; margin-top: 4px; direction: ltr; }
+.sizes button { border: 1.5px solid #cfcfcf; background: #fff; color: var(--ink); border-radius: 999px; padding: 4px 12px; min-height: 36px; font: inherit; font-size: 14px; cursor: pointer; display: inline-flex; align-items: baseline; gap: 6px; }
+.sizes button small { font-size: 11px; color: #1b7a3a; font-weight: 600; }
+.sizes button[aria-checked=true] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.sizes button[aria-checked=true] small { color: #9be3b1; }
+.sizes button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.size-why { margin: 0; color: var(--mute); font-size: 13px; line-height: 1.5; }
+.qty.sizes-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }

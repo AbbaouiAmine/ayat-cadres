@@ -25,6 +25,10 @@ npm run dev
 2. Mettre la version haute définition (environ 2800 px de large) dans `public/ayat/large/`, sous le même nom ; c'est elle que montre la loupe.
 3. Ajouter une entrée dans `src/products.js` : `id`, `image`, `orientation` (`landscape` ou `portrait`), le nom dans les trois langues, `text` (le texte arabe de l'ayah) et, si besoin, `keywords` (autres orthographes, par exemple « yassine yasin »). La recherche utilise le nom, le texte et les mots-clés.
 
+## Format A3
+
+Les textes longs ont aussi une composition A3 (pas un simple agrandissement de l'A4 : lignes redécoupées, isti'adha et référence gardées à leur taille, lettres bien plus grandes). Spec `tools/<nom>_a3.json` avec `"paper": "A3"`, rendu par `render.sh` (PDF `<nom>_a3_A3.pdf`). Sur le site, la clé `a3` du cadre dans `src/products.js` : l'A3 est alors proposé en premier (« conseillé ») sur la carte et dans le formulaire. Prix : `A3_PRICE` dans `src/config.js` (les offres 2 et 3 cadres sont pour l'A4).
+
 ## Accessoires
 
 Les accessoires (section à part, vendus en option avec un cadre) sont dans `src/accessories.js` : prix, nom et description dans les trois langues. Les dessins sont dans `src/components/Accessories.jsx`.

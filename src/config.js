@@ -15,7 +15,16 @@ export const EXTRA_FRAME = 110;
 // largest quantity offered in the order form
 export const MAX_QUANTITY = 5;
 
-/** Total for n frames, delivery included. */
+// A3 frame, delivery included: offered (and recommended) for the long texts, which have their own
+// A3 composition (product.a3). The bundle prices above are for A4 only.
+export const A3_PRICE = 229;
+
+/** Total for n frames of the given size, delivery included. */
+export function framesPrice(n, size) {
+  return size === 'A3' ? n * A3_PRICE : totalPrice(n);
+}
+
+/** Total for n A4 frames, delivery included. */
 export function totalPrice(n) {
   const sizes = Object.keys(PRICES).map(Number);
   const top = Math.max(...sizes);

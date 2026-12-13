@@ -19,6 +19,7 @@ export const PRODUCTS = [
   {
     id: 'ayat-al-kursi',
     image: 'ayat/kursi255.jpg',
+    a3: 'ayat/kursi255_a3.jpg',
     orientation: 'landscape',
     name: {
       ar: 'آية الكرسي · البقرة ٢٥٥',
@@ -31,6 +32,7 @@ export const PRODUCTS = [
   {
     id: 'an-nur-35',
     image: 'ayat/nur35.jpg',
+    a3: 'ayat/nur35_a3.jpg',
     orientation: 'landscape',
     name: {
       ar: 'آية النور · النور ٣٥',
@@ -76,6 +78,7 @@ export const PRODUCTS = [
   {
     id: 'al-baqara-285-286',
     image: 'ayat/baqara285.jpg',
+    a3: 'ayat/baqara285_a3.jpg',
     orientation: 'landscape',
     name: {
       ar: 'سورة البقرة · ٢٨٥ - ٢٨٦',
@@ -98,6 +101,7 @@ export const PRODUCTS = [
   {
     id: 'ya-sin-1-12',
     image: 'ayat/yasin.jpg',
+    a3: 'ayat/yasin_a3.jpg',
     orientation: 'landscape',
     name: {
       ar: 'سورة يس · ١ - ١٢',
@@ -145,6 +149,7 @@ export const PRODUCTS = [
   {
     id: 'al-alaq',
     image: 'ayat/alaq.jpg',
+    a3: 'ayat/alaq_a3.jpg',
     orientation: 'landscape',
     name: {
       ar: 'سورة العلق',

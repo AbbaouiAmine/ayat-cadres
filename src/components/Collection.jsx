@@ -1,38 +1,58 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { searchProducts } from '../search.js';
 import { withPrices } from '../price.js';
-import { OLD_PRICE, PRICES, PAGE_SIZE, PHONE_STEP } from '../config.js';
+import { A3_PRICE, OLD_PRICE, PRICES, PAGE_SIZE, PHONE_STEP } from '../config.js';
+import { bestSize, formatText, inSize } from '../sizes.js';
 import Frame from './Frame.jsx';
 import OrderButton from './OrderButton.jsx';
 import ShareButton from './ShareButton.jsx';
 
 /** Round price badge, at the bottom left of the card text, next to the order button: the old price crossed out above the current one. */
-function PriceTag({ t }) {
+function PriceTag({ t, size = 'A4' }) {
   return (
     <span className="tag" dir="ltr">
-      <s>{OLD_PRICE}</s>
-      <b>{PRICES[1]}</b>
+      {size === 'A4' && <s>{OLD_PRICE}</s>}
+      <b>{size === 'A3' ? A3_PRICE : PRICES[1]}</b>
       <small>{t.currency}</small>
     </span>
   );
 }
 
+/** A4 / A3 choice, for the frames that have an A3 composition; the recommended size comes first. */
+export function SizeSwitch({ product, size, onSize, t }) {
+  if (!product.a3) return null;
+  return (
+    <div className="sizes" role="radiogroup" aria-label={t.sizeLabel}>
+      {['A3', 'A4'].map((s) => (
+        <button key={s} type="button" role="radio" aria-checked={size === s} onClick={() => onSize(s)}>
+          <b>{s}</b>
+          {s === bestSize(product) && <small>{t.recommended}</small>}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function ProductCard({ product, t, lang, onOrder }) {
-  const format = t[product.orientation];
+  const [size, setSize] = useState(() => bestSize(product));
+  const sized = inSize(product, size);
+  const format = formatText(t, product, size);
   const meta = lang === 'ar' ? format : `${product.name[lang]} · ${format}`;
   return (
     <article className="card" id={`f-${product.id}`}>
       <div className="wall">
-        <Frame product={product} lang={lang} t={t} onOrder={onOrder} />
+        <Frame product={sized} lang={lang} t={t} onOrder={onOrder} />
       </div>
       <div className="body">
         <h3 className="ayah-name">{product.name.ar}</h3>
         <div className="meta">{meta}</div>
+        <SizeSwitch product={product} size={size} onSize={setSize} t={t} />
+        {product.a3 && size === 'A3' && <p className="size-why">{t.a3Why}</p>}
         <div className="buy">
-          <PriceTag t={t} />
+          <PriceTag t={t} size={size} />
           <div className="acts">
             <ShareButton product={product} t={t} lang={lang} />
-            <OrderButton label={t.buy} onClick={() => onOrder({ product })} />
+            <OrderButton label={t.buy} onClick={() => onOrder({ product: sized })} />
           </div>
         </div>
       </div>

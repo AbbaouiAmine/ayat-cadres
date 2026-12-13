@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ACCESSORIES, chosen, extrasTotal } from '../accessories.js';
-import { DELIVERY_VALUE, MAX_QUANTITY, totalPrice, whatsappLink } from '../config.js';
+import { A3_PRICE, DELIVERY_VALUE, MAX_QUANTITY, framesPrice, whatsappLink } from '../config.js';
+import { bestSize, formatText } from '../sizes.js';
 
 const SAVED = 'order-contact';
 
@@ -39,12 +40,14 @@ export default function OrderForm({ order, extras, onExtras, t, lang, onClose })
   const [errors, setErrors] = useState({});
   const [sentLink, setSentLink] = useState(null);
   const [quantity, setQuantity] = useState(1);
-  const framesPrice = `${totalPrice(quantity)} ${t.currency}`;
-  const total = `${totalPrice(quantity) + extrasTotal(extras)} ${t.currency}`;
+  const { product, custom } = order;
+  // A3 is offered for the frames that have an A3 composition, and chosen first for them
+  const [size, setSize] = useState(() => (product && product.a3 ? product.size || bestSize(product) : 'A4'));
+  const framesTotal = `${framesPrice(quantity, size)} ${t.currency}`;
+  const total = `${framesPrice(quantity, size) + extrasTotal(extras)} ${t.currency}`;
   const setExtra = (id, n) => onExtras((e) => ({ ...e, [id]: Math.min(MAX_QUANTITY, Math.max(0, n)) }));
   const firstRef = useRef(null);
-  const { product, custom } = order;
-  const format = product && t[product.orientation];
+  const format = product && formatText(t, product, size);
   // the Arabic name always, plus the visitor's language when it differs
   const localName = product && lang !== 'ar' ? `${product.name[lang]} · ` : '';
   const item = product ? `${product.name.ar} · ${localName}${format}` : t.customName;
@@ -136,6 +139,25 @@ export default function OrderForm({ order, extras, onExtras, t, lang, onClose })
           </div>
         ) : (
           <form onSubmit={submit} noValidate>
+            {product && product.a3 && (
+              <div className="f">
+                <span className="lbl" id="s-label">
+                  {t.sizeLabel}
+                </span>
+                <div className="qty sizes-form" role="radiogroup" aria-labelledby="s-label">
+                  {['A3', 'A4'].map((s) => (
+                    <button key={s} type="button" role="radio" aria-checked={size === s} onClick={() => setSize(s)}>
+                      <b>{s}</b>
+                      <small>
+                        {s === 'A3' ? A3_PRICE : framesPrice(1, 'A4')} {t.currency}
+                        {s === bestSize(product) ? ` · ${t.recommended}` : ''}
+                      </small>
+                    </button>
+                  ))}
+                </div>
+                <span className="hint">{size === 'A3' ? t.a3Why : t.a4Note}</span>
+              </div>
+            )}
             {custom && field('ayah', t.fAyah, { rows: 2, placeholder: t.fAyahHint, ref: firstRef })}
             <div className="f">
               <span className="lbl" id="q-label">
@@ -152,7 +174,7 @@ export default function OrderForm({ order, extras, onExtras, t, lang, onClose })
                   >
                     <b>{n}</b>
                     <small>
-                      {totalPrice(n)} {t.currency}
+                      {framesPrice(n, size)} {t.currency}
                     </small>
                   </button>
                 ))}
@@ -190,9 +212,9 @@ export default function OrderForm({ order, extras, onExtras, t, lang, onClose })
             <dl className="bill">
               <div>
                 <dt>
-                  {t.fFrames} × {quantity}
+                  {t.fFrames} {size} × {quantity}
                 </dt>
-                <dd>{framesPrice}</dd>
+                <dd>{framesTotal}</dd>
               </div>
               {chosen(extras).map(({ accessory: a, n }) => (
                 <div key={a.id}>

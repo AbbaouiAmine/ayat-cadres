@@ -100,8 +100,8 @@ button.frame:hover .zoom-badge { opacity: 1; }
 .lb { position: fixed; inset: 0; z-index: 50; background: rgba(246, 246, 244, .98); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 56px 16px 16px; animation: lb-in .2s ease; }
 @keyframes lb-in { from { opacity: 0; } }
 .lb-stage { position: relative; box-shadow: 0 3px 6px rgba(0, 0, 0, .18), 0 30px 60px rgba(0, 0, 0, .22); cursor: crosshair; touch-action: none; }
-.lb-stage.landscape { width: min(100%, calc((100vh - 210px) * 1.33)); }
-.lb-stage.portrait { width: min(100%, calc((100vh - 210px) * .76)); }
+.lb-stage.landscape { width: min(100%, calc((100vh - 250px) * 1.33)); }
+.lb-stage.portrait { width: min(100%, calc((100vh - 250px) * .76)); }
 .lb-lens { position: absolute; border-radius: 50%; overflow: hidden; pointer-events: none; background: var(--wall); border: 3px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .15), 0 10px 30px rgba(0, 0, 0, .3); }
 .lb-lens .lb-frame { position: absolute; left: 0; top: 0; }
 .lb-view { background: #fff; position: relative; }
@@ -269,3 +269,10 @@ button.wa { font: inherit; font-weight: 600; cursor: pointer; }
 .sizes button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .size-why { margin: 0; color: var(--mute); font-size: 13px; line-height: 1.5; }
 .qty.sizes-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* A3 / A4 in the enlarged view: the A4 is drawn at its real size next to the A3 (1 / 1.414) */
+.lb-stage { transition: width .25s ease; }
+.lb-stage.smaller { width: min(71%, calc((100vh - 250px) * 1.33 * .71)); }
+.lb-stage.portrait.smaller { width: min(71%, calc((100vh - 250px) * .76 * .71)); }
+.lb-sizes { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px; color: var(--mute); font-size: 14px; }
+.lb-sizes .sizes { margin: 0; }

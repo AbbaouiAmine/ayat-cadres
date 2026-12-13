@@ -3,6 +3,9 @@ import { createPortal } from 'react-dom';
 import OrderButton from './OrderButton.jsx';
 import LoadingImage from './LoadingImage.jsx';
 import ShareButton from './ShareButton.jsx';
+import { SizeSwitch } from './Collection.jsx';
+import { A3_PRICE, PRICES } from '../config.js';
+import { bestSize, inSize } from '../sizes.js';
 
 const ZOOM = 2.5;
 
@@ -11,7 +14,10 @@ const ZOOM = 2.5;
  * a round magnifier follows the mouse (or the finger) and shows the detail,
  * the black moulding included near the edges.
  */
-export default function Lightbox({ product, lang, t, onClose, onOrder }) {
+export default function Lightbox({ product: given, lang, t, onClose, onOrder }) {
+  // a frame with an A3 composition shows both: A3 and A4, switched here; A4 drawn smaller, as on a wall
+  const [paper, setPaper] = useState(() => given.size || bestSize(given));
+  const product = given.a3 ? inSize(given, paper) : given;
   const [lens, setLens] = useState(null); // {x, y, w}: pointer position and stage width, in px
   const closeRef = useRef(null);
   const base = import.meta.env.BASE_URL;
@@ -21,13 +27,14 @@ export default function Lightbox({ product, lang, t, onClose, onOrder }) {
   // replaces it once it has fully arrived, so the view never shows a half-loaded picture
   const [src, setSrc] = useState(small);
   useEffect(() => {
+    setSrc(small);
     const img = new Image();
     img.onload = () => setSrc(large);
     img.src = large;
     return () => {
       img.onload = null;
     };
-  }, [large]);
+  }, [small, large]);
 
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose();
@@ -72,7 +79,7 @@ export default function Lightbox({ product, lang, t, onClose, onOrder }) {
         ×
       </button>
       <div
-        className={`lb-stage ${product.orientation}`}
+        className={`lb-stage ${product.orientation}${given.a3 && paper === 'A4' ? ' smaller' : ''}`}
         onClick={(e) => e.stopPropagation()}
         onPointerMove={follow}
         onPointerDown={follow}
@@ -98,6 +105,14 @@ export default function Lightbox({ product, lang, t, onClose, onOrder }) {
         <span className="lb-name">{product.name.ar}</span>
         <span>{t.zoomHint}</span>
       </p>
+      {given.a3 && (
+        <div className="lb-sizes" onClick={(e) => e.stopPropagation()}>
+          <SizeSwitch product={given} size={paper} onSize={setPaper} t={t} />
+          <span>
+            {paper === 'A3' ? `${t.a3Size} · ${A3_PRICE}` : `${t.a4Size} · ${PRICES[1]}`} {t.currency}
+          </span>
+        </div>
+      )}
       <div className="lb-actions" onClick={(e) => e.stopPropagation()}>
         <ShareButton product={product} t={t} lang={lang} />
         {onOrder && (

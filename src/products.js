@@ -147,6 +147,18 @@ export const PRODUCTS = [
     keywords: 'nass naas',
   },
   {
+    id: 'al-falaq',
+    image: 'ayat/falaq.jpg',
+    orientation: 'portrait',
+    name: {
+      ar: 'سورة الفلق',
+      fr: 'Sourate al-Falaq',
+      en: 'Surah Al-Falaq',
+    },
+    text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ مِن شَرِّ مَا خَلَقَ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ',
+    keywords: 'falak falaq mu‘awwidhatayn',
+  },
+  {
     id: 'al-alaq',
     image: 'ayat/alaq.jpg',
     a3: 'ayat/alaq_a3.jpg',

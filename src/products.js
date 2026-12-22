@@ -391,6 +391,18 @@ export const ADHKAR = [
     text: 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ متفق عليه',
     keywords: 'dhikr hawqala bukhari muslim wabil',
   },
+  {
+    id: 'dhikr-kalimat',
+    image: 'ayat/dhikr_kalimat.jpg',
+    orientation: 'landscape',
+    name: {
+      ar: 'أعوذ بكلمات الله التامات من شر ما خلق',
+      fr: 'Dhikr : A‘udhu bi-kalimati Allah at-tammati min sharri ma khalaq',
+      en: 'Dhikr: A‘udhu bi-kalimati Allah at-tammati min sharri ma khalaq',
+    },
+    text: 'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ رواه مسلم',
+    keywords: 'dhikr isti‘adha protection manzil masa muslim wabil',
+  },
 ];
 
 // The product shown large on the home section.

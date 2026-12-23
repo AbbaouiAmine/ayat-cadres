@@ -339,6 +339,18 @@ export const HADITHS = [
     text: 'لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ متفق عليه',
     keywords: 'hadith bukhari muslim',
   },
+  {
+    id: 'dua-taif',
+    image: 'ayat/dua_taif.jpg',
+    orientation: 'landscape',
+    name: {
+      ar: 'دعاء الطائف: إن لم يكن بك علي غضب فلا أبالي',
+      fr: 'Invocation de Ta’if : s’Il n’est pas en colère contre moi, peu m’importe',
+      en: 'Supplication of Ta’if: if You are not angry with me, I do not mind',
+    },
+    text: 'اللَّهُمَّ إِلَيْكَ أَشْكُو ضَعْفَ قُوَّتِي وَقِلَّةَ حِيلَتِي وَهَوَانِي عَلَى النَّاسِ يَا أَرْحَمَ الرَّاحِمِينَ أَنْتَ رَبُّ الْمُسْتَضْعَفِينَ وَأَنْتَ رَبِّي إِلَى مَنْ تَكِلُنِي إِلَى بَعِيدٍ يَتَجَهَّمُنِي أَمْ إِلَى عَدُوٍّ مَلَّكْتَهُ أَمْرِي إِنْ لَمْ يَكُنْ بِكَ عَلَيَّ غَضَبٌ فَلَا أُبَالِي وَلَكِنَّ عَافِيَتَكَ هِيَ أَوْسَعُ لِي أَعُوذُ بِنُورِ وَجْهِكَ الَّذِي أَشْرَقَتْ لَهُ الظُّلُمَاتُ وَصَلَحَ عَلَيْهِ أَمْرُ الدُّنْيَا وَالْآخِرَةِ مِنْ أَنْ تُنْزِلَ بِي غَضَبَكَ أَوْ يَحِلَّ عَلَيَّ سَخَطُكَ لَكَ الْعُتْبَى حَتَّى تَرْضَى وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِكَ رواه الطبراني وابن إسحاق في السيرة',
+    keywords: 'dua doua taif tabarani sira ibn ishaq',
+  },
 ];
 
 // Adhkar quoted by Ibn al-Qayyim in al-Wabil al-Sayyib: same shape and price, shown in their own collection.

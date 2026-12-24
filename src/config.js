@@ -1,8 +1,7 @@
 // Site settings. Replace the sample values before publishing.
 
 // WhatsApp number in international format, digits only (no +, no spaces).
-// Sample number: replace it with the real one.
-export const WHATSAPP_NUMBER = '212600000000';
+export const WHATSAPP_NUMBER = '212711470458';
 
 // Prices in dirhams, delivery included. A bundle price applies to any frames ordered together.
 export const PRICES = { 1: 149, 2: 249, 3: 339 };

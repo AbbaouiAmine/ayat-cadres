@@ -183,6 +183,9 @@ export default function OrderForm({ order, extras, onExtras, t, lang, onClose })
               </div>
               {quantity > 1 && <span className="hint">{t.fQuantityHint}</span>}
             </div>
+            {field('fullName', t.fFullName, { autoComplete: 'name', ref: custom ? undefined : firstRef })}
+            {field('phone', t.fPhone, { type: 'tel', inputMode: 'tel', autoComplete: 'tel', dir: 'ltr', placeholder: '06 12 34 56 78' })}
+            {field('address', t.fAddress, { rows: 3, autoComplete: 'street-address', placeholder: t.fAddressHint })}
             {/* closed at first, so the form looks simple: the visitor opens it to add accessories */}
             <details className="f acc-more" open={accOpen}>
               <summary className="lbl">
@@ -216,9 +219,6 @@ export default function OrderForm({ order, extras, onExtras, t, lang, onClose })
                 })}
               </div>
             </details>
-            {field('fullName', t.fFullName, { autoComplete: 'name', ref: custom ? undefined : firstRef })}
-            {field('phone', t.fPhone, { type: 'tel', inputMode: 'tel', autoComplete: 'tel', dir: 'ltr', placeholder: '06 12 34 56 78' })}
-            {field('address', t.fAddress, { rows: 3, autoComplete: 'street-address', placeholder: t.fAddressHint })}
             {/* the usual delivery price is shown crossed out: the customer sees it is offered */}
             <dl className="bill">
               <div>

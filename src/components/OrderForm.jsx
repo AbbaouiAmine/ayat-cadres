@@ -47,6 +47,8 @@ export default function OrderForm({ order, extras, onExtras, t, lang, onClose })
   const total = `${framesPrice(quantity, size) + extrasTotal(extras)} ${t.currency}`;
   const setExtra = (id, n) => onExtras((e) => ({ ...e, [id]: Math.min(MAX_QUANTITY, Math.max(0, n)) }));
   const firstRef = useRef(null);
+  // accessories already added from the accessories section: the list starts open to show them
+  const [accOpen] = useState(() => chosen(extras).length > 0);
   const format = product && formatText(t, product, size);
   // the Arabic name always, plus the visitor's language when it differs
   const localName = product && lang !== 'ar' ? `${product.name[lang]} · ` : '';
@@ -181,8 +183,17 @@ export default function OrderForm({ order, extras, onExtras, t, lang, onClose })
               </div>
               {quantity > 1 && <span className="hint">{t.fQuantityHint}</span>}
             </div>
-            <div className="f">
-              <span className="lbl">{t.accForm}</span>
+            {/* closed at first, so the form looks simple: the visitor opens it to add accessories */}
+            <details className="f acc-more" open={accOpen}>
+              <summary className="lbl">
+                {t.accForm}
+                {chosen(extras).length > 0 && (
+                  <small>
+                    {' '}
+                    · {extrasTotal(extras)} {t.currency}
+                  </small>
+                )}
+              </summary>
               <div className="extras">
                 {ACCESSORIES.map((a) => {
                   const n = extras[a.id] || 0;
@@ -204,7 +215,7 @@ export default function OrderForm({ order, extras, onExtras, t, lang, onClose })
                   );
                 })}
               </div>
-            </div>
+            </details>
             {field('fullName', t.fFullName, { autoComplete: 'name', ref: custom ? undefined : firstRef })}
             {field('phone', t.fPhone, { type: 'tel', inputMode: 'tel', autoComplete: 'tel', dir: 'ltr', placeholder: '06 12 34 56 78' })}
             {field('address', t.fAddress, { rows: 3, autoComplete: 'street-address', placeholder: t.fAddressHint })}

@@ -248,6 +248,12 @@ button.wa { font: inherit; font-weight: 600; cursor: pointer; }
 .acc .buy { padding-top: 8px; }
 .acc-next { margin: 28px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; font-weight: 600; }
 .acc-next:empty { display: none; }
+.acc-more summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px; padding: 10px 12px; border: 1.5px dashed #cfcfcf; border-radius: 10px; }
+.acc-more summary::-webkit-details-marker { display: none; }
+.acc-more summary::after { content: "+"; margin-inline-start: auto; font-size: 20px; line-height: 1; color: var(--mute); }
+.acc-more[open] summary { border-style: solid; }
+.acc-more[open] summary::after { content: "−"; }
+.acc-more summary small { color: var(--mute); font-weight: 500; }
 .extras { border: 1.5px solid #cfcfcf; border-radius: 10px; overflow: hidden; }
 .extras > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 12px; font-size: 15px; }
 .extras > div + div { border-top: 1px solid var(--line); }
